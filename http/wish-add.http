@@ -21,3 +21,10 @@ Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 {"productId": 1}
+
+### 14-3. 없는 상품 99 담기 (기대: 404, 빈 본문, 위시 그대로 1, 2)
+POST {{baseUrl}}/api/wishes
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{"productId": 99}
