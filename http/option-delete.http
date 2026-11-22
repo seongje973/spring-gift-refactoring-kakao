@@ -6,3 +6,9 @@ DELETE {{baseUrl}}/api/products/1/options/2
 
 ### 12-2. 옵션이 하나뿐인 상품 5의 옵션 7 삭제 (기대: 400) (확인 안 함)
 DELETE {{baseUrl}}/api/products/5/options/7
+
+### 12-3. 상품 1의 경로로 상품 5의 옵션 7 삭제 (기대: 404, 빈 본문, 옵션 그대로)
+DELETE {{baseUrl}}/api/products/1/options/7
+
+### 12-4. 옵션이 1개뿐인 상품 5에서 없는 옵션 99 삭제 (기대: 400 "옵션이 1개인 상품은 옵션을 삭제할 수 없습니다.")
+DELETE {{baseUrl}}/api/products/5/options/99

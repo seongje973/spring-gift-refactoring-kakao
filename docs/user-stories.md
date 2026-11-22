@@ -136,11 +136,12 @@
 - API: `DELETE /api/products/{productId}/options/{optionId}`
 - 확인한 응답: 204
   - 옵션이 하나뿐인 상품 5의 옵션 7 삭제: 400 `옵션이 1개인 상품은 옵션을 삭제할 수 없습니다.`, 옵션 그대로 (AI가 실행, 사용자가 결과 확인)
+  - 상품 1의 경로로 상품 5의 옵션 7 삭제: 404, 빈 본문, 두 상품의 옵션 그대로. 옵션이 하나뿐인 상품 5에서 없는 옵션 99 삭제: 400 `옵션이 1개인 상품은 옵션을 삭제할 수 없습니다.`("옵션 1개" 검사가 먼저) (AI가 실행, 사용자 확인 전)
 - 비고: ⚠ 실제로는 로그인 토큰 없이 누구나 할 수 있다(open-questions 17번). 옵션이 1개뿐이면 삭제할 수 없다(`OptionController.java:21` 주석은 규칙만 적고 이유는 없다)
 
 ### 인수 조건
 
-인수 조건: `src/test/resources/features/option-delete.feature` (12-1~12-2)
+인수 조건: `src/test/resources/features/option-delete.feature` (12-1~12-4)
 
 ## 13. 회원은 자기 위시 목록을 본다 (왜: 확인 필요)
 - API: `GET /api/wishes`
