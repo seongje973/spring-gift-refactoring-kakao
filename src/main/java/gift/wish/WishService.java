@@ -23,11 +23,9 @@ public class WishService {
     }
 
     public WishAddResult addWish(Member member, WishRequest request) {
-        // check product
         var product = productRepository.findById(request.productId())
             .orElseThrow(() -> new NotFoundException("Product not found. id=" + request.productId()));
 
-        // check duplicate
         var existing = wishRepository.findByMemberIdAndProductId(member.getId(), product.getId()).orElse(null);
         if (existing != null) {
             return new WishAddResult(WishResponse.from(existing), false);
