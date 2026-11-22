@@ -341,7 +341,7 @@
 
 | 번호 | 작업 | 관련 | 지킬 것 | 확인 |
 |---|---|---|---|---|
-| 8-17 | 포매터 검사 켜기(`enforceCheck`를 지워서 `check`에 `spotlessCheck`가 들어가게 함) | | 8-3, 8-4로 모든 파일에 포매터를 적용한 뒤에 한다. 검사 대상은 `src/main/java`뿐이다(8-4). 켠 뒤 `./gradlew build`가 통과해야 한다 | 빌드 |
+| 8-17 | 포매터 검사 켜기(`enforceCheck`를 지워서 `check`에 `spotlessCheck`가 들어가게 함) | | 8-3, 8-4로 모든 파일에 포매터를 적용한 뒤에 한다. 검사 대상은 `src/main/java`뿐이다(8-4). 켠 뒤 `./gradlew build`가 통과해야 한다 | 빌드. 완료 (2026-11-22, [`42-enable-spotless-check/task.md`](42-enable-spotless-check/task.md)) |
 
 ### 9. 불필요 코드 제거
 
