@@ -47,7 +47,8 @@ spotless {
     // Not part of `check` until the formatter has been applied to every file (docs/work/task.md, 8-17).
     isEnforceCheck = false
     java {
-        target("src/*/java/**/*.java")
+        // Tests keep their hand-written RestAssured given/when/then layout (docs/work/task.md, 8-4).
+        target("src/main/java/**/*.java")
         palantirJavaFormat("2.50.0")
     }
 }

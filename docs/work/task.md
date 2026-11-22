@@ -313,7 +313,7 @@
 | 8-1 | `.editorconfig` 추가 (UTF-8, LF, 4칸 들여쓰기, 파일 끝 줄바꿈) | | 코드는 바꾸지 않는다 | 인수 테스트. 완료 (2026-11-22, [`31-add-editorconfig/task.md`](31-add-editorconfig/task.md)) |
 | 8-2 | Spotless와 palantir-java-format 설정을 `build.gradle.kts`에 추가. 적용은 아직 하지 않는다 | | `enforceCheck = false`로 `check`에서 빼 둔다. 검사는 8-17에서 켠다 | 빌드, 인수 테스트. 완료 (2026-11-22, [`32-add-spotless-config/task.md`](32-add-spotless-config/task.md)) |
 | 8-3 | 포매터를 `src/main`에 적용 (`spotlessApply`) | | 줄 모양만 바뀐다. 바뀐 파일 수와 줄 수를 보여 준다 | 인수 테스트. 완료 (2026-11-22, [`33-format-main/task.md`](33-format-main/task.md)) |
-| 8-4 | 포매터를 `src/test`에 적용 | | RestAssured의 given, when, then 들여쓰기가 어떻게 바뀌는지 먼저 보여 주고 확인받는다 | 인수 테스트 |
+| 8-4 | 포매터를 `src/test`에 적용. 바뀔 모양을 보고 사용자가 `src/test`는 포매터에서 빼기로 정해서, Spotless 대상을 `src/main/java`로 좁히는 일로 바꿨다 (2026-11-22) | | RestAssured의 given, when, then 들여쓰기가 어떻게 바뀌는지 먼저 보여 주고 확인받는다 | 인수 테스트. 완료 (2026-11-22, [`34-format-test/task.md`](34-format-test/task.md)) |
 | 8-5 | Checkstyle 설정 추가. 위반 목록만 보고하고 고치지 않는다 | | 빌드가 실패하지 않도록 처음에는 경고로 둔다 | 빌드 |
 | 8-6 | Checkstyle 위반을 규칙마다 고치기 (규칙 하나가 한 단위) | | 8-5의 목록을 보고 단위를 나눈다 | 인수 테스트 |
 
@@ -341,7 +341,7 @@
 
 | 번호 | 작업 | 관련 | 지킬 것 | 확인 |
 |---|---|---|---|---|
-| 8-17 | 포매터 검사 켜기(`enforceCheck`를 지워서 `check`에 `spotlessCheck`가 들어가게 함) | | 8-3, 8-4로 모든 파일에 포매터를 적용한 뒤에 한다. 켠 뒤 `./gradlew build`가 통과해야 한다 | 빌드 |
+| 8-17 | 포매터 검사 켜기(`enforceCheck`를 지워서 `check`에 `spotlessCheck`가 들어가게 함) | | 8-3, 8-4로 모든 파일에 포매터를 적용한 뒤에 한다. 검사 대상은 `src/main/java`뿐이다(8-4). 켠 뒤 `./gradlew build`가 통과해야 한다 | 빌드 |
 
 ### 9. 불필요 코드 제거
 
