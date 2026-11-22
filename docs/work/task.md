@@ -219,7 +219,7 @@
   - **확인 방법**: 관련 단위를 시작하기 전에 `/acceptance-test`로 인수 테스트를 추가한다. (사용자 결정, 2026-11-22) 테스트 추가는 테스트 코드만 바꾸므로, 구조 변경 커밋과 따로 커밋한다.
 
 - **만드는 때**: 예외 클래스와 처리기는 처음 쓰는 단위(1-3 카테고리 수정)에서 함께 만든다. 쓰지 않는 클래스만 먼저 넣는 커밋을 따로 만들지 않는다.
-- **처리기를 둘 곳** (사용자 결정, 2026-11-22): `gift.common` 패키지에 새 예외만 다루는 `@RestControllerAdvice` 하나를 둔다. 1-3에서 `NotFoundException`과 `NotFoundExceptionHandler`를 만들었다. `ForbiddenException`은 처음 쓰는 단위(5-3 위시 삭제)에서 같은 방식으로 만든다.
+- **처리기를 둘 곳** (사용자 결정, 2026-11-22): `gift.common` 패키지에 새 예외만 다루는 `@RestControllerAdvice` 하나를 둔다. 1-3에서 `NotFoundException`과 `NotFoundExceptionHandler`를 만들었다. 5-3에서 `ForbiddenException`을 만들면서, 처리기를 두 예외를 함께 다루는 `ServiceExceptionHandler` 하나로 바꿨다.
 
 ### 1. 카테고리
 
@@ -264,7 +264,7 @@
 |---|---|---|---|---|
 | 5-1 | `WishService`를 만들고 목록 옮기기 | S-1 | 자기 위시만 | `wish-list.feature`. 완료 (2026-11-22, [`22-wish-list-service/task.md`](22-wish-list-service/task.md)) |
 | 5-2 | 담기 옮기기 | S-1 | 새 위시는 201, 이미 담은 상품은 200과 기존 위시 | `wish-add.feature`. 완료 (2026-11-22, [`23-wish-add-service/task.md`](23-wish-add-service/task.md)) |
-| 5-3 | 삭제 옮기기 | S-1, S-3 | 401(인증), 404(위시 없음), 403(소유자 아님) 순서 | `wish.feature` |
+| 5-3 | 삭제 옮기기 | S-1, S-3 | 401(인증), 404(위시 없음), 403(소유자 아님) 순서 | `wish.feature`. 완료 (2026-11-22, [`24-wish-remove-service/task.md`](24-wish-remove-service/task.md)) |
 
 인증 확인(`AuthenticationResolver` 호출과 401)은 컨트롤러에 그대로 두고, 서비스는 회원을 받는다(S-4).
 

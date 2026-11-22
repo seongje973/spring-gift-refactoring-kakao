@@ -1,5 +1,6 @@
 package gift.wish;
 
+import gift.common.ForbiddenException;
 import gift.common.NotFoundException;
 import gift.member.Member;
 import gift.product.ProductRepository;
@@ -34,5 +35,16 @@ public class WishService {
 
         var saved = wishRepository.save(new Wish(member.getId(), product));
         return new WishAddResult(WishResponse.from(saved), true);
+    }
+
+    public void removeWish(Member member, Long id) {
+        var wish = wishRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("Wish not found. id=" + id));
+
+        if (!wish.getMemberId().equals(member.getId())) {
+            throw new ForbiddenException("Wish belongs to another member. id=" + id);
+        }
+
+        wishRepository.delete(wish);
     }
 }
