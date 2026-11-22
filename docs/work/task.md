@@ -152,6 +152,7 @@
 ## C. 구조 변경 작업 목록
 
 > 2차 정리. A의 S-1~S-7을 작은 작업 단위로 쪼갰다.
+> 묶음은 셋으로 나뉜다. **서비스 계층 추출**은 1~7(카테고리, 상품, 옵션, 회원, 위시, 주문, 카카오 로그인), **스타일 정리**는 8, **불필요 코드 제거**는 9다. 0은 준비, 10은 마무리다.
 > 하면 작동이 바뀌는 것(B의 T-1~T-5)은 넣지 않았다. S-2, S-4, S-6은 이번에 할 작업이 없고, A의 "지킬 것"만 따른다.
 
 **쪼갠 기준**
@@ -323,12 +324,56 @@
 | 8-15 | `sendKakaoMessageIfPossible`, `KakaoMessageClient`를 주문 알림(order notification) 이름으로 | S-7 | 6-4 뒤에 한다. 카카오 API 주소와 알림 문구는 그대로 | 인수 테스트 없음. 직접 확인 필요 |
 | 8-16 | 주석의 "JWT token", "service JWT", "access token"을 로그인 토큰, 카카오 액세스 토큰으로 (`JwtProvider`, `TokenResponse`, `KakaoAuthController`) | | 주석만 바꾼다 | 코드 읽기 |
 
-### 9. 마무리
+### 9. 불필요 코드 제거
+
+IDE나 정적 분석 도구가 "미사용"으로 표시하는 것을 지운다. 지우기 전에 아래 세 가지 근거를 확인하고, 하나라도 걸리면 지우지 않고 사용자에게 묻는다.
+
+1. **주변 주석이나 TODO에 의도가 있는가**: 나중에 쓰려고 둔 것이라는 표시가 있으면 지우지 않는다.
+2. **`git blame`으로 누가 왜 추가했는가**: 커밋 메시지와 그 커밋에서 함께 바뀐 파일을 본다. 이유를 알 수 없으면 "알 수 없음"으로 적는다.
+3. **4단계(작동 변경)와 충돌하지 않는가**: B의 T-번호 후보가 그 코드를 쓸 예정이면 지우지 않는다.
+
+- 서비스 계층 추출(1~7)이 끝난 뒤에 한다. 추출하면서 쓰지 않게 되는 import, 필드, 주석이 새로 생기기 때문이다.
+- 한 단위에는 지우는 대상 하나만 담는다.
+
+**찾은 방법** (2026-11-22, AI가 실행)
+- IDE(VS Code)의 진단: Java 진단이 하나도 오지 않았다. Java 언어 서버가 결과를 주지 않아서 IDE의 "미사용" 표시는 쓸 수 없었다.
+- 스크립트로 `src/main/java`를 검사했다.
+  - 쓰지 않는 import: 없음
+  - 선언에서만 나오는 메서드: 15개가 잡혔지만 모두 실제로 쓰인다. 컨트롤러의 API 메서드는 Spring이 부르고, `Member.getPoint()`는 관리자 화면 템플릿이 `member.point`로 읽고, `main`은 시작점이다.
+  - 선언과 생성자에서만 나오는 필드: `OrderController.wishRepository`
+- `TODO`, `FIXME`: 없음
+- 빌드 설정: Kotlin 소스(`*.kt`)가 하나도 없는데 Kotlin 플러그인, ktlint, Kotlin 라이브러리가 있다.
+
+**후보와 근거**
+
+| 후보 | 주석, TODO | `git blame` | 4단계와 충돌 | 판단 |
+|---|---|---|---|---|
+| `OrderController`의 `wishRepository` (import, 필드, 생성자 인자, 대입) | 주문 흐름 주석 `// 6. cleanup wish`에 위시 정리를 하려던 의도가 있다 | `55ca9e4` (2026-02-18, "feat: set up the project"). 처음 프로젝트를 만든 커밋이라 이유는 적혀 있지 않다 | 충돌한다. T-4(주문한 상품을 위시에서 지운다)가 이 필드를 쓸 것이다. open-questions 8, 9번도 미결정 | **지우지 않는다.** T-4가 정해진 뒤에 다시 본다 |
+| ktlint 플러그인과 `ktlint { }` 설정 | 없음 | `55ca9e4`, 이유 없음 | 없음. 다만 8(스타일 정리)에서 Spotless와 Checkstyle을 쓰기로 해서 겹친다 | 지울 후보. 8-2 뒤에 한다 |
+| Kotlin 플러그인 3개(`jvm`, `plugin.spring`, `plugin.jpa`), `kotlin { }`, `allOpen { }` | 없음 | `55ca9e4`, 이유 없음 | 없음 | 지울 후보. **사용자 결정 필요**: 처음 만든 커밋이 Java와 Kotlin을 모두 쓸 수 있게 준비한 것일 수 있다 |
+| Kotlin 라이브러리 `jackson-module-kotlin`, `kotlin-reflect`, `kotlin-test-junit5` | 없음 | `55ca9e4`, 이유 없음 | 없음 | 위 Kotlin 플러그인과 같이 정한다 |
+| 빈 폴더 표시 `src/main/kotlin/gift/.gitkeep`, `src/test/kotlin/gift/.gitkeep` | 없음 | `55ca9e4`, 이유 없음 | 없음 | Kotlin 플러그인과 같이 정한다 |
+| `src/test/java/gift/.gitkeep` | 없음 | `55ca9e4`, 이유 없음 | 없음 | 지울 후보. 이제 이 폴더에 테스트 코드가 있어서 필요 없다 |
+| `src/main/resources/static/.gitkeep` | 없음 | `55ca9e4`, 이유 없음 | 없음 | 남긴다. 정적 파일을 둘 Spring 기본 폴더라서, 지워도 얻는 것이 없다 |
+| 코드와 같은 말을 되풀이하는 주석 (`// auth check`, `// check auth`, `// check product` 등) | 주석 자체가 대상이다 | `55ca9e4` | 없음. 단, 주문 흐름 주석(1~7단계)은 open-questions 8번의 근거라서 대상에서 뺀다 | 서비스 계층 추출 뒤에 남은 것만 지울 후보 |
+
+**작업 단위**
+
+| 번호 | 작업 | 관련 | 지킬 것 | 확인 |
+|---|---|---|---|---|
+| 9-1 | 서비스 계층 추출이 끝난 뒤 미사용을 다시 찾기. 8-5의 Checkstyle(쓰지 않는 import)과 위 스크립트를 다시 돌리고, 후보표를 고친다 | | 찾기만 하고 지우지 않는다 | 결과를 보여 주고 확인받는다 |
+| 9-2 | ktlint 플러그인과 `ktlint { }` 지우기 | 8-2 | 8-2(Spotless) 뒤에 한다 | 빌드, 인수 테스트 |
+| 9-3 | Kotlin 플러그인, Kotlin 라이브러리, Kotlin 빈 폴더 지우기 | | 시작하기 전에 사용자 결정을 받는다. 결정에 따라 더 쪼갤 수 있다 | 빌드, 인수 테스트 |
+| 9-4 | `src/test/java/gift/.gitkeep` 지우기 | | | 빌드 |
+| 9-5 | 코드와 같은 말을 되풀이하는 주석 지우기 | S-1 | 주문 흐름 주석(1~7단계)은 남긴다 | 코드 읽기, 인수 테스트 |
+| (보류) | `OrderController`의 `wishRepository` 지우기 | S-6 | B의 T-4와 open-questions 8, 9번이 정해진 뒤에 다시 본다 | |
+
+### 10. 마무리
 
 | 번호 | 작업 | 관련 | 확인 |
 |---|---|---|---|
-| 9-1 | 컨트롤러에 Repository 주입이 남았는지 확인 (`OrderController`의 `wishRepository`는 B의 T-4 결정 전까지 남는다) | S-1, S-6 | 코드 읽기 |
-| 9-2 | 줄 번호가 바뀐 문서 정리 (`AGENTS.md`의 "코드가 오해를 부르는 곳" 표 등) | | 사용자 확인 후 |
+| 10-1 | 컨트롤러에 Repository 주입이 남았는지 확인 (`OrderController`의 `wishRepository`는 B의 T-4 결정 전까지 남는다) | S-1, S-6 | 코드 읽기 |
+| 10-2 | 줄 번호가 바뀐 문서 정리 (`AGENTS.md`의 "코드가 오해를 부르는 곳" 표 등) | | 사용자 확인 후 |
 
 ### 진행 기록
 
