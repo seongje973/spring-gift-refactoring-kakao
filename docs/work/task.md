@@ -335,7 +335,7 @@
 | 8-13 | `Option`의 `quantity`, `getQuantity()`, `subtractQuantity()`를 재고(stock) 이름으로 | | `@Column(name = "quantity")`로 DB 컬럼 유지. `OptionRequest`, `OptionResponse`의 JSON 필드 `quantity` 유지 | 인수 테스트 (재고를 보는 6-1, 11-1, 16-1~16-3) |
 | 8-14 | 주문 처리의 지역 변수 `price`를 `totalPrice`(주문 금액)로 | S-5 | 6-1과 겹치면 6-1 뒤에 한다 | 인수 테스트 |
 | 8-15 | `sendKakaoMessageIfPossible`, `KakaoMessageClient`를 주문 알림(order notification) 이름으로 | S-7 | 6-4 뒤에 한다. 카카오 API 주소와 알림 문구는 그대로 | 인수 테스트 없음. 직접 확인 필요 |
-| 8-16 | 주석의 "JWT token", "service JWT", "access token"을 로그인 토큰, 카카오 액세스 토큰으로 (`JwtProvider`, `TokenResponse`, `KakaoAuthController`) | | 주석만 바꾼다. `KakaoAuthController`는 7-1 뒤에 한다 | 코드 읽기 |
+| 8-16 | 주석의 "JWT token", "service JWT", "access token"을 로그인 토큰, 카카오 액세스 토큰으로 (`JwtProvider`, `TokenResponse`, `KakaoAuthController`) | | 주석만 바꾼다. `KakaoAuthController`는 7-1 뒤에 한다 | 코드 읽기. `JwtProvider`, `TokenResponse` 완료 (2026-11-22, [`41-login-token-comments/task.md`](41-login-token-comments/task.md)) |
 
 **마지막 단위**
 

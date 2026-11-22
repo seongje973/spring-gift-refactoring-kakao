@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
- * Provides JWT token creation and validation.
+ * Creates and validates login tokens (signed JWTs).
  *
  * @author brian.kim
  * @since 1.0
@@ -24,9 +24,9 @@ public class JwtProvider {
     }
 
     /**
-     * Extracts the email (subject) from a signed JWT token.
+     * Extracts the email (subject) from a login token.
      *
-     * @param token the JWT token string
+     * @param token the login token
      * @return the email stored in the token's subject claim
      */
     public String getEmail(String token) {
@@ -39,10 +39,10 @@ public class JwtProvider {
     }
 
     /**
-     * Creates a new signed JWT token for the given email.
+     * Creates a login token for the given email.
      *
      * @param email the email to store as the token's subject
-     * @return the compact JWT token string
+     * @return the login token as a compact JWT string
      */
     public String createToken(String email) {
         Date now = new Date();
