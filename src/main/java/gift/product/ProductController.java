@@ -1,6 +1,7 @@
 package gift.product;
 
 import jakarta.validation.Valid;
+import java.net.URI;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -13,8 +14,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.net.URI;
 
 @RestController
 @RequestMapping("/api/products")
@@ -40,15 +39,12 @@ public class ProductController {
     @PostMapping
     public ResponseEntity<ProductResponse> createProduct(@Valid @RequestBody ProductRequest request) {
         ProductResponse saved = productService.createProduct(request);
-        return ResponseEntity.created(URI.create("/api/products/" + saved.id()))
-            .body(saved);
+        return ResponseEntity.created(URI.create("/api/products/" + saved.id())).body(saved);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<ProductResponse> updateProduct(
-        @PathVariable Long id,
-        @Valid @RequestBody ProductRequest request
-    ) {
+            @PathVariable Long id, @Valid @RequestBody ProductRequest request) {
         ProductResponse updated = productService.updateProduct(id, request);
         return ResponseEntity.ok(updated);
     }

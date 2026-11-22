@@ -1,6 +1,8 @@
 package gift.category;
 
 import jakarta.validation.Valid;
+import java.net.URI;
+import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,9 +12,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.net.URI;
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/categories")
@@ -33,14 +32,12 @@ public class CategoryController {
     public ResponseEntity<CategoryResponse> createCategory(@Valid @RequestBody CategoryRequest request) {
         CategoryResponse saved = categoryService.createCategory(request);
         return ResponseEntity.created(URI.create("/api/categories/" + saved.id()))
-            .body(saved);
+                .body(saved);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<CategoryResponse> updateCategory(
-        @PathVariable Long id,
-        @Valid @RequestBody CategoryRequest request
-    ) {
+            @PathVariable Long id, @Valid @RequestBody CategoryRequest request) {
         CategoryResponse updated = categoryService.updateCategory(id, request);
         return ResponseEntity.ok(updated);
     }

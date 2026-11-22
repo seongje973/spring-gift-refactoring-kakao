@@ -3,12 +3,11 @@ package gift.product;
 import gift.category.Category;
 import gift.category.CategoryRepository;
 import gift.common.NotFoundException;
+import java.util.List;
+import java.util.NoSuchElementException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
-import java.util.NoSuchElementException;
 
 @Service
 public class ProductService {
@@ -29,16 +28,17 @@ public class ProductService {
     }
 
     public ProductResponse getProduct(Long id) {
-        Product product = productRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException("Product not found. id=" + id));
+        Product product =
+                productRepository.findById(id).orElseThrow(() -> new NotFoundException("Product not found. id=" + id));
         return ProductResponse.from(product);
     }
 
     public ProductResponse createProduct(ProductRequest request) {
         validateName(request.name());
 
-        Category category = categoryRepository.findById(request.categoryId())
-            .orElseThrow(() -> new NotFoundException("Category not found. id=" + request.categoryId()));
+        Category category = categoryRepository
+                .findById(request.categoryId())
+                .orElseThrow(() -> new NotFoundException("Category not found. id=" + request.categoryId()));
 
         Product saved = productRepository.save(request.toEntity(category));
         return ProductResponse.from(saved);
@@ -47,11 +47,12 @@ public class ProductService {
     public ProductResponse updateProduct(Long id, ProductRequest request) {
         validateName(request.name());
 
-        Category category = categoryRepository.findById(request.categoryId())
-            .orElseThrow(() -> new NotFoundException("Category not found. id=" + request.categoryId()));
+        Category category = categoryRepository
+                .findById(request.categoryId())
+                .orElseThrow(() -> new NotFoundException("Category not found. id=" + request.categoryId()));
 
-        Product product = productRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException("Product not found. id=" + id));
+        Product product =
+                productRepository.findById(id).orElseThrow(() -> new NotFoundException("Product not found. id=" + id));
 
         product.update(request.name(), request.price(), request.imageUrl(), category);
         Product saved = productRepository.save(product);
@@ -70,8 +71,7 @@ public class ProductService {
     }
 
     public Product getProductForAdmin(Long id) {
-        return productRepository.findById(id)
-            .orElseThrow(() -> new NoSuchElementException("상품이 존재하지 않습니다. id=" + id));
+        return productRepository.findById(id).orElseThrow(() -> new NoSuchElementException("상품이 존재하지 않습니다. id=" + id));
     }
 
     public void createProductForAdmin(String name, int price, String imageUrl, Long categoryId) {
@@ -86,8 +86,9 @@ public class ProductService {
     }
 
     private Category getCategoryForAdmin(Long categoryId) {
-        return categoryRepository.findById(categoryId)
-            .orElseThrow(() -> new NoSuchElementException("카테고리가 존재하지 않습니다. id=" + categoryId));
+        return categoryRepository
+                .findById(categoryId)
+                .orElseThrow(() -> new NoSuchElementException("카테고리가 존재하지 않습니다. id=" + categoryId));
     }
 
     private void validateName(String name) {

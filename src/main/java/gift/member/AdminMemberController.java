@@ -37,11 +37,7 @@ public class AdminMemberController {
     }
 
     @PostMapping
-    public String create(
-        @RequestParam String email,
-        @RequestParam String password,
-        Model model
-    ) {
+    public String create(@RequestParam String email, @RequestParam String password, Model model) {
         try {
             memberService.createMemberForAdmin(email, password);
         } catch (IllegalArgumentException e) {
@@ -60,20 +56,13 @@ public class AdminMemberController {
     }
 
     @PostMapping("/{id}/edit")
-    public String update(
-        @PathVariable Long id,
-        @RequestParam String email,
-        @RequestParam String password
-    ) {
+    public String update(@PathVariable Long id, @RequestParam String email, @RequestParam String password) {
         memberService.updateMemberForAdmin(id, email, password);
         return "redirect:/admin/members";
     }
 
     @PostMapping("/{id}/charge-point")
-    public String chargePoint(
-        @PathVariable Long id,
-        @RequestParam int amount
-    ) {
+    public String chargePoint(@PathVariable Long id, @RequestParam int amount) {
         memberService.chargePointForAdmin(id, amount);
         return "redirect:/admin/members";
     }

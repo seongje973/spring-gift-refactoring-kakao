@@ -1,9 +1,8 @@
 package gift.category;
 
 import gift.common.NotFoundException;
-import org.springframework.stereotype.Service;
-
 import java.util.List;
+import org.springframework.stereotype.Service;
 
 @Service
 public class CategoryService {
@@ -14,9 +13,7 @@ public class CategoryService {
     }
 
     public List<CategoryResponse> getCategories() {
-        return categoryRepository.findAll().stream()
-            .map(CategoryResponse::from)
-            .toList();
+        return categoryRepository.findAll().stream().map(CategoryResponse::from).toList();
     }
 
     /**
@@ -32,8 +29,9 @@ public class CategoryService {
     }
 
     public CategoryResponse updateCategory(Long id, CategoryRequest request) {
-        Category category = categoryRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException("Category not found. id=" + id));
+        Category category = categoryRepository
+                .findById(id)
+                .orElseThrow(() -> new NotFoundException("Category not found. id=" + id));
 
         category.update(request.name(), request.color(), request.imageUrl(), request.description());
         categoryRepository.save(category);

@@ -2,6 +2,7 @@ package gift.wish;
 
 import gift.auth.AuthenticationResolver;
 import jakarta.validation.Valid;
+import java.net.URI;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -13,8 +14,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.net.URI;
 
 @RestController
 @RequestMapping("/api/wishes")
@@ -29,9 +28,7 @@ public class WishController {
 
     @GetMapping
     public ResponseEntity<Page<WishResponse>> getWishes(
-        @RequestHeader("Authorization") String authorization,
-        Pageable pageable
-    ) {
+            @RequestHeader("Authorization") String authorization, Pageable pageable) {
         var member = authenticationResolver.extractMember(authorization);
         if (member == null) {
             return ResponseEntity.status(401).build();
@@ -42,9 +39,7 @@ public class WishController {
 
     @PostMapping
     public ResponseEntity<WishResponse> addWish(
-        @RequestHeader("Authorization") String authorization,
-        @Valid @RequestBody WishRequest request
-    ) {
+            @RequestHeader("Authorization") String authorization, @Valid @RequestBody WishRequest request) {
         var member = authenticationResolver.extractMember(authorization);
         if (member == null) {
             return ResponseEntity.status(401).build();
@@ -56,14 +51,12 @@ public class WishController {
         }
 
         return ResponseEntity.created(URI.create("/api/wishes/" + result.wish().id()))
-            .body(result.wish());
+                .body(result.wish());
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> removeWish(
-        @RequestHeader("Authorization") String authorization,
-        @PathVariable Long id
-    ) {
+            @RequestHeader("Authorization") String authorization, @PathVariable Long id) {
         var member = authenticationResolver.extractMember(authorization);
         if (member == null) {
             return ResponseEntity.status(401).build();

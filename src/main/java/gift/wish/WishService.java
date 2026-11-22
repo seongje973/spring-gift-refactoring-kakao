@@ -23,10 +23,13 @@ public class WishService {
     }
 
     public WishAddResult addWish(Member member, WishRequest request) {
-        var product = productRepository.findById(request.productId())
-            .orElseThrow(() -> new NotFoundException("Product not found. id=" + request.productId()));
+        var product = productRepository
+                .findById(request.productId())
+                .orElseThrow(() -> new NotFoundException("Product not found. id=" + request.productId()));
 
-        var existing = wishRepository.findByMemberIdAndProductId(member.getId(), product.getId()).orElse(null);
+        var existing = wishRepository
+                .findByMemberIdAndProductId(member.getId(), product.getId())
+                .orElse(null);
         if (existing != null) {
             return new WishAddResult(WishResponse.from(existing), false);
         }
@@ -36,8 +39,7 @@ public class WishService {
     }
 
     public void removeWish(Member member, Long id) {
-        var wish = wishRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException("Wish not found. id=" + id));
+        var wish = wishRepository.findById(id).orElseThrow(() -> new NotFoundException("Wish not found. id=" + id));
 
         if (!wish.getMemberId().equals(member.getId())) {
             throw new ForbiddenException("Wish belongs to another member. id=" + id);

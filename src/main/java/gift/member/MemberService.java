@@ -2,9 +2,8 @@ package gift.member;
 
 import gift.auth.JwtProvider;
 import gift.auth.TokenResponse;
-import org.springframework.stereotype.Service;
-
 import java.util.List;
+import org.springframework.stereotype.Service;
 
 @Service
 public class MemberService {
@@ -42,8 +41,9 @@ public class MemberService {
     }
 
     public Member getMemberForAdmin(Long id) {
-        return memberRepository.findById(id)
-            .orElseThrow(() -> new IllegalArgumentException("Member not found. id=" + id));
+        return memberRepository
+                .findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Member not found. id=" + id));
     }
 
     public void updateMemberForAdmin(Long id, String email, String password) {
@@ -63,8 +63,9 @@ public class MemberService {
     }
 
     public TokenResponse login(MemberRequest request) {
-        final Member member = memberRepository.findByEmail(request.email())
-            .orElseThrow(() -> new IllegalArgumentException("Invalid email or password."));
+        final Member member = memberRepository
+                .findByEmail(request.email())
+                .orElseThrow(() -> new IllegalArgumentException("Invalid email or password."));
 
         if (member.getPassword() == null || !member.getPassword().equals(request.password())) {
             throw new IllegalArgumentException("Invalid email or password.");

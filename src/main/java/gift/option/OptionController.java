@@ -1,6 +1,8 @@
 package gift.option;
 
 import jakarta.validation.Valid;
+import java.net.URI;
+import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -10,9 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.net.URI;
-import java.util.List;
 
 /*
  * Each product must have at least one option at all times.
@@ -35,20 +34,14 @@ public class OptionController {
 
     @PostMapping
     public ResponseEntity<OptionResponse> createOption(
-        @PathVariable Long productId,
-        @Valid @RequestBody OptionRequest request
-    ) {
+            @PathVariable Long productId, @Valid @RequestBody OptionRequest request) {
         OptionResponse saved = optionService.createOption(productId, request);
         URI location = URI.create("/api/products/" + productId + "/options/" + saved.id());
-        return ResponseEntity.created(location)
-            .body(saved);
+        return ResponseEntity.created(location).body(saved);
     }
 
     @DeleteMapping(path = "/{optionId}")
-    public ResponseEntity<Void> deleteOption(
-        @PathVariable Long productId,
-        @PathVariable Long optionId
-    ) {
+    public ResponseEntity<Void> deleteOption(@PathVariable Long productId, @PathVariable Long optionId) {
         optionService.deleteOption(productId, optionId);
         return ResponseEntity.noContent().build();
     }
