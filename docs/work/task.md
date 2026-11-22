@@ -311,7 +311,7 @@
 | 번호 | 작업 | 관련 | 지킬 것 | 확인 |
 |---|---|---|---|---|
 | 8-1 | `.editorconfig` 추가 (UTF-8, LF, 4칸 들여쓰기, 파일 끝 줄바꿈) | | 코드는 바꾸지 않는다 | 인수 테스트. 완료 (2026-11-22, [`31-add-editorconfig/task.md`](31-add-editorconfig/task.md)) |
-| 8-2 | Spotless와 palantir-java-format 설정을 `build.gradle.kts`에 추가. 적용은 아직 하지 않는다 | | `enforceCheck = false`로 `check`에서 빼 둔다. 검사는 8-17에서 켠다 | 빌드, 인수 테스트 |
+| 8-2 | Spotless와 palantir-java-format 설정을 `build.gradle.kts`에 추가. 적용은 아직 하지 않는다 | | `enforceCheck = false`로 `check`에서 빼 둔다. 검사는 8-17에서 켠다 | 빌드, 인수 테스트. 완료 (2026-11-22, [`32-add-spotless-config/task.md`](32-add-spotless-config/task.md)) |
 | 8-3 | 포매터를 `src/main`에 적용 (`spotlessApply`) | | 줄 모양만 바뀐다. 바뀐 파일 수와 줄 수를 보여 준다 | 인수 테스트 |
 | 8-4 | 포매터를 `src/test`에 적용 | | RestAssured의 given, when, then 들여쓰기가 어떻게 바뀌는지 먼저 보여 주고 확인받는다 | 인수 테스트 |
 | 8-5 | Checkstyle 설정 추가. 위반 목록만 보고하고 고치지 않는다 | | 빌드가 실패하지 않도록 처음에는 경고로 둔다 | 빌드 |

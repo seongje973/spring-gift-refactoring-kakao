@@ -4,6 +4,7 @@ plugins {
     id("io.spring.dependency-management") version "1.1.7"
     id("org.jlleitschuh.gradle.ktlint") version "14.0.1"
     id("org.flywaydb.flyway") version "12.0.1"
+    id("com.diffplug.spotless") version "6.25.0"
 }
 
 group = "camp.nextstep.edu"
@@ -40,6 +41,15 @@ dependencies {
     testImplementation("io.cucumber:cucumber-junit-platform-engine")
     testImplementation("org.junit.platform:junit-platform-suite")
     testImplementation("io.rest-assured:rest-assured")
+}
+
+spotless {
+    // Not part of `check` until the formatter has been applied to every file (docs/work/task.md, 8-17).
+    isEnforceCheck = false
+    java {
+        target("src/*/java/**/*.java")
+        palantirJavaFormat("2.50.0")
+    }
 }
 
 ktlint {
