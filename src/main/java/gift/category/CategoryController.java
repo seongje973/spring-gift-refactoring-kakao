@@ -33,9 +33,9 @@ public class CategoryController {
 
     @PostMapping
     public ResponseEntity<CategoryResponse> createCategory(@Valid @RequestBody CategoryRequest request) {
-        Category saved = categoryRepository.save(request.toEntity());
-        return ResponseEntity.created(URI.create("/api/categories/" + saved.getId()))
-            .body(CategoryResponse.from(saved));
+        CategoryResponse saved = categoryService.createCategory(request);
+        return ResponseEntity.created(URI.create("/api/categories/" + saved.id()))
+            .body(saved);
     }
 
     @PutMapping("/{id}")
