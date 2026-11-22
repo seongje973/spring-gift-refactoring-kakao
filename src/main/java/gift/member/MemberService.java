@@ -41,6 +41,27 @@ public class MemberService {
         memberRepository.save(new Member(email, password));
     }
 
+    public Member getMemberForAdmin(Long id) {
+        return memberRepository.findById(id)
+            .orElseThrow(() -> new IllegalArgumentException("Member not found. id=" + id));
+    }
+
+    public void updateMemberForAdmin(Long id, String email, String password) {
+        final Member member = getMemberForAdmin(id);
+        member.update(email, password);
+        memberRepository.save(member);
+    }
+
+    public void chargePointForAdmin(Long id, int amount) {
+        final Member member = getMemberForAdmin(id);
+        member.chargePoint(amount);
+        memberRepository.save(member);
+    }
+
+    public void deleteMemberForAdmin(Long id) {
+        memberRepository.deleteById(id);
+    }
+
     public TokenResponse login(MemberRequest request) {
         final Member member = memberRepository.findByEmail(request.email())
             .orElseThrow(() -> new IllegalArgumentException("Invalid email or password."));
