@@ -23,4 +23,16 @@ public class MemberService {
         final String token = jwtProvider.createToken(member.getEmail());
         return new TokenResponse(token);
     }
+
+    public TokenResponse login(MemberRequest request) {
+        final Member member = memberRepository.findByEmail(request.email())
+            .orElseThrow(() -> new IllegalArgumentException("Invalid email or password."));
+
+        if (member.getPassword() == null || !member.getPassword().equals(request.password())) {
+            throw new IllegalArgumentException("Invalid email or password.");
+        }
+
+        final String token = jwtProvider.createToken(member.getEmail());
+        return new TokenResponse(token);
+    }
 }

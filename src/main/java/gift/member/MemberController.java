@@ -1,6 +1,5 @@
 package gift.member;
 
-import gift.auth.JwtProvider;
 import gift.auth.TokenResponse;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,14 +20,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/members")
 public class MemberController {
-    private final MemberRepository memberRepository;
-    private final JwtProvider jwtProvider;
     private final MemberService memberService;
 
     @Autowired
-    public MemberController(MemberRepository memberRepository, JwtProvider jwtProvider, MemberService memberService) {
-        this.memberRepository = memberRepository;
-        this.jwtProvider = jwtProvider;
+    public MemberController(MemberService memberService) {
         this.memberService = memberService;
     }
 
@@ -40,15 +35,8 @@ public class MemberController {
 
     @PostMapping("/login")
     public ResponseEntity<TokenResponse> login(@Valid @RequestBody MemberRequest request) {
-        final Member member = memberRepository.findByEmail(request.email())
-            .orElseThrow(() -> new IllegalArgumentException("Invalid email or password."));
-
-        if (member.getPassword() == null || !member.getPassword().equals(request.password())) {
-            throw new IllegalArgumentException("Invalid email or password.");
-        }
-
-        final String token = jwtProvider.createToken(member.getEmail());
-        return ResponseEntity.ok(new TokenResponse(token));
+        final TokenResponse token = memberService.login(request);
+        return ResponseEntity.ok(token);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
