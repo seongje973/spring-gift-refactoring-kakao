@@ -53,6 +53,10 @@ public class ProductService {
         return ProductResponse.from(saved);
     }
 
+    public void deleteProduct(Long id) {
+        productRepository.deleteById(id);
+    }
+
     private void validateName(String name) {
         List<String> errors = ProductNameValidator.validate(name);
         if (!errors.isEmpty()) {
