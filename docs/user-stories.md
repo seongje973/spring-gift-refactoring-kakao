@@ -169,11 +169,12 @@
 ## 15. 회원은 자기 위시를 삭제한다 (왜: 확인 필요)
 - API: `DELETE /api/wishes/{id}`
 - 확인한 응답: 남의 위시면 403, 위시는 그대로
+  - user1이 없는 위시 99를 삭제하면 404, 빈 본문, 위시 1, 2 그대로. 남의 위시를 삭제할 때 403의 본문은 비어 있다 (AI가 실행, 사용자 확인 전)
 - 비고: 남의 위시는 삭제할 수 없다(open-questions 5번)
 
 ### 인수 조건
 
-인수 조건: `src/test/resources/features/wish.feature` (15-1)
+인수 조건: `src/test/resources/features/wish.feature` (15-1~15-3)
 
 ## 16. 회원은 포인트로 상품 옵션을 주문한다 (왜: 확인 필요)
 - API: `POST /api/orders`
