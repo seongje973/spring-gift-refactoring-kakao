@@ -1,7 +1,6 @@
 package gift.wish;
 
 import gift.auth.AuthenticationResolver;
-import gift.product.ProductRepository;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -21,18 +20,15 @@ import java.net.URI;
 @RequestMapping("/api/wishes")
 public class WishController {
     private final WishRepository wishRepository;
-    private final ProductRepository productRepository;
     private final AuthenticationResolver authenticationResolver;
     private final WishService wishService;
 
     public WishController(
         WishRepository wishRepository,
-        ProductRepository productRepository,
         AuthenticationResolver authenticationResolver,
         WishService wishService
     ) {
         this.wishRepository = wishRepository;
-        this.productRepository = productRepository;
         this.authenticationResolver = authenticationResolver;
         this.wishService = wishService;
     }
@@ -62,21 +58,13 @@ public class WishController {
             return ResponseEntity.status(401).build();
         }
 
-        // check product
-        var product = productRepository.findById(request.productId()).orElse(null);
-        if (product == null) {
-            return ResponseEntity.notFound().build();
+        var result = wishService.addWish(member, request);
+        if (!result.created()) {
+            return ResponseEntity.ok(result.wish());
         }
 
-        // check duplicate
-        var existing = wishRepository.findByMemberIdAndProductId(member.getId(), product.getId()).orElse(null);
-        if (existing != null) {
-            return ResponseEntity.ok(WishResponse.from(existing));
-        }
-
-        var saved = wishRepository.save(new Wish(member.getId(), product));
-        return ResponseEntity.created(URI.create("/api/wishes/" + saved.getId()))
-            .body(WishResponse.from(saved));
+        return ResponseEntity.created(URI.create("/api/wishes/" + result.wish().id()))
+            .body(result.wish());
     }
 
     @DeleteMapping("/{id}")

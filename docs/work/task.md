@@ -263,7 +263,7 @@
 | 번호 | 작업 | 관련 | 지킬 것 | 확인 |
 |---|---|---|---|---|
 | 5-1 | `WishService`를 만들고 목록 옮기기 | S-1 | 자기 위시만 | `wish-list.feature`. 완료 (2026-11-22, [`22-wish-list-service/task.md`](22-wish-list-service/task.md)) |
-| 5-2 | 담기 옮기기 | S-1 | 새 위시는 201, 이미 담은 상품은 200과 기존 위시 | `wish-add.feature` |
+| 5-2 | 담기 옮기기 | S-1 | 새 위시는 201, 이미 담은 상품은 200과 기존 위시 | `wish-add.feature`. 완료 (2026-11-22, [`23-wish-add-service/task.md`](23-wish-add-service/task.md)) |
 | 5-3 | 삭제 옮기기 | S-1, S-3 | 401(인증), 404(위시 없음), 403(소유자 아님) 순서 | `wish.feature` |
 
 인증 확인(`AuthenticationResolver` 호출과 401)은 컨트롤러에 그대로 두고, 서비스는 회원을 받는다(S-4).
