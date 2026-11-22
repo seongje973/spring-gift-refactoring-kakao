@@ -376,7 +376,7 @@ IDE나 정적 분석 도구가 "미사용"으로 표시하는 것을 지운다. 
 | 9-1 | 서비스 계층 추출이 끝난 뒤 미사용을 다시 찾기. 8-5의 Checkstyle(쓰지 않는 import)과 위 스크립트를 다시 돌리고, 후보표를 고친다 | | 찾기만 하고 지우지 않는다 | 결과를 보여 주고 확인받는다. 완료 (2026-11-22, 아래 "9-1 결과") |
 | 9-2 | ktlint 플러그인과 `ktlint { }` 지우기 | 8-2 | 8-2(Spotless) 뒤에 한다 | 빌드, 인수 테스트. 8-2 뒤로 미룸 (사용자 결정, 2026-11-22) |
 | 9-3-1 | Kotlin 플러그인 3개(`jvm`, `plugin.spring`, `plugin.jpa`)와 `kotlin { }`, `allOpen { }` 지우기. `java` 플러그인을 직접 넣는다 | | 지금은 `kotlin("jvm")`이 `java` 플러그인을 대신 켜 주고 있어서, 빼기만 하면 Java가 컴파일되지 않는다. ktlint(9-2)는 남긴다 | 빌드, 인수 테스트. 완료 (2026-11-22, [`26-remove-kotlin-plugins/task.md`](26-remove-kotlin-plugins/task.md)) |
-| 9-3-2 | Kotlin 라이브러리 3개(`jackson-module-kotlin`, `kotlin-reflect`, `kotlin-test-junit5`) 지우기 | | `jackson-module-kotlin`은 Kotlin 클래스에만 쓰여서, Java 응답 JSON은 바뀌지 않아야 한다 | 빌드, 인수 테스트 |
+| 9-3-2 | Kotlin 라이브러리 3개(`jackson-module-kotlin`, `kotlin-reflect`, `kotlin-test-junit5`) 지우기 | | `jackson-module-kotlin`은 Kotlin 클래스에만 쓰여서, Java 응답 JSON은 바뀌지 않아야 한다 | 빌드, 인수 테스트. 완료 (2026-11-22, [`27-remove-kotlin-libraries/task.md`](27-remove-kotlin-libraries/task.md)) |
 | 9-3-3 | Kotlin 빈 폴더 표시 `src/main/kotlin/gift/.gitkeep`, `src/test/kotlin/gift/.gitkeep` 지우기 | | | 빌드 |
 | 9-4 | `src/test/java/gift/.gitkeep` 지우기 | | | 빌드 |
 | 9-5 | 코드와 같은 말을 되풀이하는 주석 지우기 | S-1 | 주문 흐름 주석(1~7단계)과 주문하기 안의 단계 주석은 남긴다(6-3 전) | 코드 읽기, 인수 테스트 |
