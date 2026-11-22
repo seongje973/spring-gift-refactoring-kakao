@@ -321,7 +321,7 @@
 
 | 번호 | 작업 | 관련 | 지킬 것 | 확인 |
 |---|---|---|---|---|
-| 8-7 | 생성자가 하나인 클래스의 `@Autowired` 지우기 (`MemberController`, `AdminMemberController`, `AuthenticationResolver`, `JwtProvider`) | | 주입은 그대로 된다 | 인수 테스트 |
+| 8-7 | 생성자가 하나인 클래스의 `@Autowired` 지우기 (`MemberController`, `AdminMemberController`, `AuthenticationResolver`, `JwtProvider`) | | 주입은 그대로 된다 | 인수 테스트. 완료 (2026-11-22, [`36-remove-redundant-autowired/task.md`](36-remove-redundant-autowired/task.md)) |
 | 8-8 | 지역 변수 표기를 "정한 것"대로 통일 (`var`을 쓰는 `WishController`, `OrderController`, `KakaoMessageClient`, `final`을 쓰는 4개 파일) | | | 인수 테스트. `KakaoMessageClient`는 직접 확인 필요 |
 | 8-9 | `@RequestMapping(path = ...)`를 `@RequestMapping("...")`로 통일 (`KakaoAuthController`, `OptionController`) | | 주소는 그대로 | 인수 테스트. 카카오 로그인은 직접 확인 필요 |
 | 8-10 | `ResponseEntity.status(401)`, `status(403)`을 `HttpStatus` 상수로 통일 (`OrderController`, `WishController`) | | 상태 코드와 빈 본문 그대로 | 인수 테스트 |
