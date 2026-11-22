@@ -1,5 +1,6 @@
 plugins {
     java
+    checkstyle
     id("org.springframework.boot") version "3.5.9"
     id("io.spring.dependency-management") version "1.1.7"
     id("org.jlleitschuh.gradle.ktlint") version "14.0.1"
@@ -51,6 +52,12 @@ spotless {
         target("src/main/java/**/*.java")
         palantirJavaFormat("2.50.0")
     }
+}
+
+checkstyle {
+    toolVersion = "10.12.5"
+    // Report only for now; violations are fixed rule by rule (docs/work/task.md, 8-6).
+    isIgnoreFailures = true
 }
 
 ktlint {

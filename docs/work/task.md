@@ -314,8 +314,8 @@
 | 8-2 | Spotless와 palantir-java-format 설정을 `build.gradle.kts`에 추가. 적용은 아직 하지 않는다 | | `enforceCheck = false`로 `check`에서 빼 둔다. 검사는 8-17에서 켠다 | 빌드, 인수 테스트. 완료 (2026-11-22, [`32-add-spotless-config/task.md`](32-add-spotless-config/task.md)) |
 | 8-3 | 포매터를 `src/main`에 적용 (`spotlessApply`) | | 줄 모양만 바뀐다. 바뀐 파일 수와 줄 수를 보여 준다 | 인수 테스트. 완료 (2026-11-22, [`33-format-main/task.md`](33-format-main/task.md)) |
 | 8-4 | 포매터를 `src/test`에 적용. 바뀔 모양을 보고 사용자가 `src/test`는 포매터에서 빼기로 정해서, Spotless 대상을 `src/main/java`로 좁히는 일로 바꿨다 (2026-11-22) | | RestAssured의 given, when, then 들여쓰기가 어떻게 바뀌는지 먼저 보여 주고 확인받는다 | 인수 테스트. 완료 (2026-11-22, [`34-format-test/task.md`](34-format-test/task.md)) |
-| 8-5 | Checkstyle 설정 추가. 위반 목록만 보고하고 고치지 않는다 | | 빌드가 실패하지 않도록 처음에는 경고로 둔다 | 빌드 |
-| 8-6 | Checkstyle 위반을 규칙마다 고치기 (규칙 하나가 한 단위) | | 8-5의 목록을 보고 단위를 나눈다 | 인수 테스트 |
+| 8-5 | Checkstyle 설정 추가. 위반 목록만 보고하고 고치지 않는다 | | 빌드가 실패하지 않도록 처음에는 경고로 둔다 | 빌드. 완료 (2026-11-22, [`35-add-checkstyle/task.md`](35-add-checkstyle/task.md)). 위반 0개 |
+| 8-6 | Checkstyle 위반을 규칙마다 고치기 (규칙 하나가 한 단위) | | 8-5의 목록을 보고 단위를 나눈다 | 인수 테스트. 8-5의 규칙 3개로는 위반이 없어서 할 일이 없다. 규칙을 더 켤지 사용자가 정한다 |
 
 **사람이 고치는 스타일**
 
