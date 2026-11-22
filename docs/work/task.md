@@ -200,7 +200,7 @@
 
 | 번호 | 작업 | 관련 | 지킬 것 | 확인 |
 |---|---|---|---|---|
-| 1-1 | `CategoryService`를 만들고 목록 옮기기 | S-1 | | `category-view.feature`. 완료 (2026-11-22, AI가 실행) |
+| 1-1 | `CategoryService`를 만들고 목록 옮기기 | S-1 | | `category-view.feature`. 완료 (2026-11-22, [`03-category-list-service/task.md`](03-category-list-service/task.md)) |
 | 1-2 | 등록 옮기기 | S-1 | 로그인 토큰 없이 201 | `category.feature` |
 | 1-3 | 수정 옮기기 | S-1 | 없는 카테고리는 404, 있으면 200 | `category.feature` |
 | 1-4 | 삭제 옮기기 | S-1 | 204 | `category.feature` |
@@ -269,10 +269,10 @@
 
 ### 진행 기록
 
-단위가 끝날 때마다 실행한 인수 테스트 결과를 적는다.
+1-1부터는 작업마다 `docs/work/` 아래에 폴더를 만들고, 그 안의 `task.md`에 작업 목록과 결과를 적는다. 폴더 번호는 `03`부터 이어서 매긴다(예: 1-1은 `03-category-list-service`). 여기에는 폴더가 없는 준비 단위의 결과만 적는다.
 
 | 단위 | 날짜 | 명령 | 걸린 시간 | 결과 | 출처 |
 |---|---|---|---|---|---|
 | 0-1 | 2026-11-22 | `.\gradlew.bat test --tests 'gift.acceptance.CucumberTest' --rerun-tasks` | 명령 전체 19.5초, 테스트 13.1초 | 47개 중 통과 47, 실패 0 | AI가 실행 |
-| 1-1 | 2026-11-22 | `.\gradlew.bat test --tests 'gift.acceptance.CucumberTest' --rerun-tasks` | 명령 전체 15.6초, 테스트 11.1초 | 47개 중 통과 47, 실패 0 | AI가 실행 |
+
 - 0-1 메모: 첫 시나리오(23-1)만 7.9초다. 서버를 띄우는 시간이 함께 잡힌 것으로 보인다. 나머지는 0.03~1.1초다.
