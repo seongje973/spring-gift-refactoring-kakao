@@ -19,6 +19,13 @@ public class CategoryService {
             .toList();
     }
 
+    /**
+     * Entities for admin screen select boxes, which read category.id and category.name.
+     */
+    public List<Category> getAllCategories() {
+        return categoryRepository.findAll();
+    }
+
     public CategoryResponse createCategory(CategoryRequest request) {
         Category saved = categoryRepository.save(request.toEntity());
         return CategoryResponse.from(saved);

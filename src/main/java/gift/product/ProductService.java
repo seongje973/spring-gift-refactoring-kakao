@@ -8,6 +8,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @Service
 public class ProductService {
@@ -59,6 +60,34 @@ public class ProductService {
 
     public void deleteProduct(Long id) {
         productRepository.deleteById(id);
+    }
+
+    /**
+     * Admin screen allows "카카오" in product names. Errors are returned, not thrown, so the screen can show them.
+     */
+    public List<String> validateNameForAdmin(String name) {
+        return ProductNameValidator.validate(name, true);
+    }
+
+    public Product getProductForAdmin(Long id) {
+        return productRepository.findById(id)
+            .orElseThrow(() -> new NoSuchElementException("상품이 존재하지 않습니다. id=" + id));
+    }
+
+    public void createProductForAdmin(String name, int price, String imageUrl, Long categoryId) {
+        Category category = getCategoryForAdmin(categoryId);
+        productRepository.save(new Product(name, price, imageUrl, category));
+    }
+
+    public void updateProductForAdmin(Product product, String name, int price, String imageUrl, Long categoryId) {
+        Category category = getCategoryForAdmin(categoryId);
+        product.update(name, price, imageUrl, category);
+        productRepository.save(product);
+    }
+
+    private Category getCategoryForAdmin(Long categoryId) {
+        return categoryRepository.findById(categoryId)
+            .orElseThrow(() -> new NoSuchElementException("카테고리가 존재하지 않습니다. id=" + categoryId));
     }
 
     private void validateName(String name) {
