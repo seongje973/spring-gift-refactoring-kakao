@@ -216,7 +216,7 @@
   - **확인 방법**: 관련 단위를 시작하기 전에 `/acceptance-test`로 인수 테스트를 추가한다. (사용자 결정, 2026-11-22) 테스트 추가는 테스트 코드만 바꾸므로, 구조 변경 커밋과 따로 커밋한다.
 
 - **만드는 때**: 예외 클래스와 처리기는 처음 쓰는 단위(1-3 카테고리 수정)에서 함께 만든다. 쓰지 않는 클래스만 먼저 넣는 커밋을 따로 만들지 않는다.
-- **정할 것**: 처리기를 둘 곳. 추천은 두 예외만 다루는 `@RestControllerAdvice` 하나다. 컨트롤러마다 `@ExceptionHandler`를 두면 같은 코드가 5곳에 생긴다. 1-3을 시작할 때 정한다.
+- **처리기를 둘 곳** (사용자 결정, 2026-11-22): `gift.common` 패키지에 새 예외만 다루는 `@RestControllerAdvice` 하나를 둔다. 1-3에서 `NotFoundException`과 `NotFoundExceptionHandler`를 만들었다. `ForbiddenException`은 처음 쓰는 단위(5-3 위시 삭제)에서 같은 방식으로 만든다.
 
 ### 1. 카테고리
 
@@ -224,7 +224,7 @@
 |---|---|---|---|---|
 | 1-1 | `CategoryService`를 만들고 목록 옮기기 | S-1 | | `category-view.feature`. 완료 (2026-11-22, [`03-category-list-service/task.md`](03-category-list-service/task.md)) |
 | 1-2 | 등록 옮기기 | S-1 | 로그인 토큰 없이 201 | `category.feature`. 완료 (2026-11-22, [`04-category-create-service/task.md`](04-category-create-service/task.md)) |
-| 1-3 | 수정 옮기기 | S-1 | 없는 카테고리는 404, 있으면 200 | `category.feature` |
+| 1-3 | 수정 옮기기 | S-1 | 없는 카테고리는 404, 있으면 200 | `category.feature`. 완료 (2026-11-22, [`07-category-update-service/task.md`](07-category-update-service/task.md)) |
 | 1-4 | 삭제 옮기기 | S-1 | 204 | `category.feature` |
 
 ### 2. 상품
