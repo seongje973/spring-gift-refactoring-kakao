@@ -225,7 +225,7 @@
 | 1-1 | `CategoryService`를 만들고 목록 옮기기 | S-1 | | `category-view.feature`. 완료 (2026-11-22, [`03-category-list-service/task.md`](03-category-list-service/task.md)) |
 | 1-2 | 등록 옮기기 | S-1 | 로그인 토큰 없이 201 | `category.feature`. 완료 (2026-11-22, [`04-category-create-service/task.md`](04-category-create-service/task.md)) |
 | 1-3 | 수정 옮기기 | S-1 | 없는 카테고리는 404, 있으면 200 | `category.feature`. 완료 (2026-11-22, [`07-category-update-service/task.md`](07-category-update-service/task.md)) |
-| 1-4 | 삭제 옮기기 | S-1 | 204 | `category.feature` |
+| 1-4 | 삭제 옮기기 | S-1 | 204 | `category.feature`. 완료 (2026-11-22, [`08-category-delete-service/task.md`](08-category-delete-service/task.md)) |
 
 ### 2. 상품
 
