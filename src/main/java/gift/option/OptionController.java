@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /*
  * Each product must have at least one option at all times.
@@ -26,21 +25,21 @@ import java.util.stream.Collectors;
 public class OptionController {
     private final OptionRepository optionRepository;
     private final ProductRepository productRepository;
+    private final OptionService optionService;
 
-    public OptionController(OptionRepository optionRepository, ProductRepository productRepository) {
+    public OptionController(
+        OptionRepository optionRepository,
+        ProductRepository productRepository,
+        OptionService optionService
+    ) {
         this.optionRepository = optionRepository;
         this.productRepository = productRepository;
+        this.optionService = optionService;
     }
 
     @GetMapping
     public ResponseEntity<List<OptionResponse>> getOptions(@PathVariable Long productId) {
-        Product product = productRepository.findById(productId).orElse(null);
-        if (product == null) {
-            return ResponseEntity.notFound().build();
-        }
-        List<OptionResponse> options = optionRepository.findByProductId(productId).stream()
-            .map(OptionResponse::from)
-            .collect(Collectors.toList());
+        List<OptionResponse> options = optionService.getOptions(productId);
         return ResponseEntity.ok(options);
     }
 
