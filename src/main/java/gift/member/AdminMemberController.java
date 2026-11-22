@@ -19,15 +19,17 @@ import org.springframework.web.bind.annotation.RequestParam;
 @RequestMapping("/admin/members")
 public class AdminMemberController {
     private final MemberRepository memberRepository;
+    private final MemberService memberService;
 
     @Autowired
-    public AdminMemberController(MemberRepository memberRepository) {
+    public AdminMemberController(MemberRepository memberRepository, MemberService memberService) {
         this.memberRepository = memberRepository;
+        this.memberService = memberService;
     }
 
     @GetMapping
     public String list(Model model) {
-        model.addAttribute("members", memberRepository.findAll());
+        model.addAttribute("members", memberService.getAllMembers());
         return "member/list";
     }
 
@@ -42,12 +44,13 @@ public class AdminMemberController {
         @RequestParam String password,
         Model model
     ) {
-        if (memberRepository.existsByEmail(email)) {
-            populateNewFormError(model, email, "Email is already registered.");
+        try {
+            memberService.createMemberForAdmin(email, password);
+        } catch (IllegalArgumentException e) {
+            populateNewFormError(model, email, e.getMessage());
             return "member/new";
         }
 
-        memberRepository.save(new Member(email, password));
         return "redirect:/admin/members";
     }
 

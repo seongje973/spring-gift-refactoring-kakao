@@ -254,7 +254,7 @@
 |---|---|---|---|---|
 | 4-1 | `MemberService`를 만들고 회원 가입 옮기기 | S-1 | 이미 가입한 이메일은 400과 영어 메시지 | `member.feature`. 완료 (2026-11-22, [`18-member-register-service/task.md`](18-member-register-service/task.md)) |
 | 4-2 | 로그인 옮기기 | S-1 | 틀린 비밀번호와 없는 이메일에 같은 400과 메시지 | `login.feature`. 완료 (2026-11-22, [`19-member-login-service/task.md`](19-member-login-service/task.md)) |
-| 4-3 | 관리자 회원 화면의 목록, 등록이 `MemberService` 쓰기 | S-1, S-3 | 이메일 중복이면 화면 200과 오류 문구 | `admin-member-list.feature`, `admin-member-create.feature` |
+| 4-3 | 관리자 회원 화면의 목록, 등록이 `MemberService` 쓰기 | S-1, S-3 | 이메일 중복이면 화면 200과 오류 문구 | `admin-member-list.feature`, `admin-member-create.feature`. 완료 (2026-11-22, [`20-admin-member-list-create-service/task.md`](20-admin-member-list-create-service/task.md)) |
 | 4-4 | 관리자 회원 화면의 수정, 포인트 충전, 삭제가 `MemberService` 쓰기 | S-1, S-3 | 0 이하 충전과 없는 회원 수정은 500 | `admin-member-update.feature`, `admin-member-point.feature`, `admin-member-delete.feature`. 수정 화면 열기는 직접 확인 필요 |
 
 ### 5. 위시

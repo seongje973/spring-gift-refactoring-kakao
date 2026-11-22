@@ -4,6 +4,8 @@ import gift.auth.JwtProvider;
 import gift.auth.TokenResponse;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class MemberService {
     private final MemberRepository memberRepository;
@@ -22,6 +24,21 @@ public class MemberService {
         final Member member = memberRepository.save(new Member(request.email(), request.password()));
         final String token = jwtProvider.createToken(member.getEmail());
         return new TokenResponse(token);
+    }
+
+    /**
+     * Entities for the admin member screen, which reads member.email and member.point.
+     */
+    public List<Member> getAllMembers() {
+        return memberRepository.findAll();
+    }
+
+    public void createMemberForAdmin(String email, String password) {
+        if (memberRepository.existsByEmail(email)) {
+            throw new IllegalArgumentException("Email is already registered.");
+        }
+
+        memberRepository.save(new Member(email, password));
     }
 
     public TokenResponse login(MemberRequest request) {
