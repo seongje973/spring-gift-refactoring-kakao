@@ -378,7 +378,7 @@ IDE나 정적 분석 도구가 "미사용"으로 표시하는 것을 지운다. 
 | 9-3-1 | Kotlin 플러그인 3개(`jvm`, `plugin.spring`, `plugin.jpa`)와 `kotlin { }`, `allOpen { }` 지우기. `java` 플러그인을 직접 넣는다 | | 지금은 `kotlin("jvm")`이 `java` 플러그인을 대신 켜 주고 있어서, 빼기만 하면 Java가 컴파일되지 않는다. ktlint(9-2)는 남긴다 | 빌드, 인수 테스트. 완료 (2026-11-22, [`26-remove-kotlin-plugins/task.md`](26-remove-kotlin-plugins/task.md)) |
 | 9-3-2 | Kotlin 라이브러리 3개(`jackson-module-kotlin`, `kotlin-reflect`, `kotlin-test-junit5`) 지우기 | | `jackson-module-kotlin`은 Kotlin 클래스에만 쓰여서, Java 응답 JSON은 바뀌지 않아야 한다 | 빌드, 인수 테스트. 완료 (2026-11-22, [`27-remove-kotlin-libraries/task.md`](27-remove-kotlin-libraries/task.md)) |
 | 9-3-3 | Kotlin 빈 폴더 표시 `src/main/kotlin/gift/.gitkeep`, `src/test/kotlin/gift/.gitkeep` 지우기 | | | 빌드. 완료 (2026-11-22, [`28-remove-kotlin-source-folders/task.md`](28-remove-kotlin-source-folders/task.md)) |
-| 9-4 | `src/test/java/gift/.gitkeep` 지우기 | | | 빌드 |
+| 9-4 | `src/test/java/gift/.gitkeep` 지우기 | | | 빌드. 완료 (2026-11-22, [`29-remove-test-java-gitkeep/task.md`](29-remove-test-java-gitkeep/task.md)) |
 | 9-5 | 코드와 같은 말을 되풀이하는 주석 지우기 | S-1 | 주문 흐름 주석(1~7단계)과 주문하기 안의 단계 주석은 남긴다(6-3 전) | 코드 읽기, 인수 테스트 |
 
 #### 9-1 결과 (2026-11-22, AI가 실행, 사용자가 결과 확인)
