@@ -16,3 +16,18 @@ PUT {{baseUrl}}/api/products/99
 Content-Type: application/json
 
 {"name": "맥북 에어 13인치", "price": 1590000, "imageUrl": "https://example.com/a.png", "categoryId": 1}
+
+### 8-3. 상품 1을 없는 카테고리 99로 수정 (기대: 404, 빈 본문)
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{"name": "맥북 에어 13인치", "price": 1590000, "imageUrl": "https://example.com/a.png", "categoryId": 99}
+
+### 8-3. 상품 1 그대로인지 확인 (기대: 200, 맥북 프로 16인치, 3360000)
+GET {{baseUrl}}/api/products/1
+
+### 8-4. 16자 상품명으로 없는 상품 99 수정 (기대: 400 "최대 15자")
+PUT {{baseUrl}}/api/products/99
+Content-Type: application/json
+
+{"name": "무지개 우산 대형 세트 ABC", "price": 12000, "imageUrl": "https://example.com/a.png", "categoryId": 1}

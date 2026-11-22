@@ -91,11 +91,12 @@
 - API: `PUT /api/products/{id}`
 - 확인한 응답: 200 (로그인 토큰 없이도 성공), 다시 조회하면 바뀐 상품명과 가격
   - 없는 상품 99를 수정하면 404 (AI가 실행, 사용자가 결과 확인)
+  - 상품 1을 없는 카테고리 99로 수정하면 404, 빈 본문, 상품 1은 그대로. 16자 상품명으로 없는 상품 99를 수정하면 400 "최대 15자"(상품명 검사가 먼저) (AI가 실행, 사용자 확인 전)
 - 비고: ⚠ 실제로는 로그인 토큰 없이 누구나 할 수 있다(open-questions 18번)
 
 ### 인수 조건
 
-인수 조건: `src/test/resources/features/product-update.feature` (8-1~8-2)
+인수 조건: `src/test/resources/features/product-update.feature` (8-1~8-4)
 
 ## 9. 관리자는 상품을 삭제한다 (왜: 확인 필요)
 - API: `DELETE /api/products/{id}`
