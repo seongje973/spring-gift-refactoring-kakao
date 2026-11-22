@@ -275,7 +275,7 @@
 | 번호 | 작업 | 관련 | 지킬 것 | 확인 |
 |---|---|---|---|---|
 | 6-1 | 주문 금액 계산(가격 × 주문 수량)을 한 메서드로 모으고, 주문하기와 주문 알림이 그 메서드를 쓰기 | S-5 | `int` 곱셈, 상품 가격 기준 | `order.feature`. 주문 알림 문구는 직접 확인 필요 |
-| 6-2 | `OrderService`를 만들고 주문 내역 옮기기 | S-1 | 자기 주문만 | `order-history.feature` |
+| 6-2 | `OrderService`를 만들고 주문 내역 옮기기 | S-1 | 자기 주문만 | `order-history.feature`. 완료 (2026-11-22, [`25-order-history-service/task.md`](25-order-history-service/task.md)) |
 | 6-3 | 주문하기 옮기기 | S-1, S-2, S-3 | `@Transactional` 없음. 재고 저장, 포인트 차감 저장, 주문 저장 순서와 각 `save()` 유지. `IllegalArgumentException`은 500. `wishRepository`는 그대로 둔다 | `order.feature`, `order-history.feature` |
 | 6-4 | 주문 알림 발송을 별도 클래스로 옮기기 | S-7 | 카카오 액세스 토큰이 없으면 보내지 않음. 실패해도 주문은 201, 로그 없음 | 인수 테스트 없음. 직접 확인 필요 |
 
