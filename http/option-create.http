@@ -15,3 +15,15 @@ Content-Type: application/json
 
 ### 옵션 목록 확인
 GET {{baseUrl}}/api/products/1/options
+
+### 11-3. 없는 상품 99에 옵션 등록 (기대: 404, 빈 본문)
+POST {{baseUrl}}/api/products/99/options
+Content-Type: application/json
+
+{"name": "골드 / M2 Max", "quantity": 3}
+
+### 11-4. 쓸 수 없는 문자가 있는 옵션명으로 없는 상품 99에 등록 (기대: 400 "허용되지 않는 특수 문자")
+POST {{baseUrl}}/api/products/99/options
+Content-Type: application/json
+
+{"name": "골드*", "quantity": 3}

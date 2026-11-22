@@ -125,11 +125,12 @@
 - API: `POST /api/products/{productId}/options`
 - 확인한 응답: 201 (로그인 토큰 없이도 성공)
   - 등록한 옵션이 옵션 목록에 나옴. 같은 상품에 이미 있는 옵션명은 400 `이미 존재하는 옵션명입니다.`, 옵션 목록 그대로 (AI가 실행, 사용자가 결과 확인)
+  - 없는 상품 99에 옵션을 등록하면 404, 빈 본문. 쓸 수 없는 문자(`*`)가 있는 옵션명으로 없는 상품 99에 등록하면 400 "허용되지 않는 특수 문자"(옵션명 검사가 먼저) (AI가 실행, 사용자 확인 전)
 - 비고: ⚠ 실제로는 로그인 토큰 없이 누구나 할 수 있다(open-questions 16번). 같은 상품 안에서 옵션명 중복은 막는다
 
 ### 인수 조건
 
-인수 조건: `src/test/resources/features/option-create.feature` (11-1~11-2)
+인수 조건: `src/test/resources/features/option-create.feature` (11-1~11-4)
 
 ## 12. 관리자는 상품의 옵션을 삭제한다 (왜: 확인 필요)
 - API: `DELETE /api/products/{productId}/options/{optionId}`
