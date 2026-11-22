@@ -39,6 +39,20 @@ public class ProductService {
         return ProductResponse.from(saved);
     }
 
+    public ProductResponse updateProduct(Long id, ProductRequest request) {
+        validateName(request.name());
+
+        Category category = categoryRepository.findById(request.categoryId())
+            .orElseThrow(() -> new NotFoundException("Category not found. id=" + request.categoryId()));
+
+        Product product = productRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("Product not found. id=" + id));
+
+        product.update(request.name(), request.price(), request.imageUrl(), category);
+        Product saved = productRepository.save(product);
+        return ProductResponse.from(saved);
+    }
+
     private void validateName(String name) {
         List<String> errors = ProductNameValidator.validate(name);
         if (!errors.isEmpty()) {
