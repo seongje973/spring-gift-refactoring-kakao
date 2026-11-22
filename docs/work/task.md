@@ -200,7 +200,7 @@
 
 | 번호 | 작업 | 관련 | 지킬 것 | 확인 |
 |---|---|---|---|---|
-| 1-1 | `CategoryService`를 만들고 목록 옮기기 | S-1 | | `category-view.feature` |
+| 1-1 | `CategoryService`를 만들고 목록 옮기기 | S-1 | | `category-view.feature`. 완료 (2026-11-22, AI가 실행) |
 | 1-2 | 등록 옮기기 | S-1 | 로그인 토큰 없이 201 | `category.feature` |
 | 1-3 | 수정 옮기기 | S-1 | 없는 카테고리는 404, 있으면 200 | `category.feature` |
 | 1-4 | 삭제 옮기기 | S-1 | 204 | `category.feature` |
@@ -274,4 +274,5 @@
 | 단위 | 날짜 | 명령 | 걸린 시간 | 결과 | 출처 |
 |---|---|---|---|---|---|
 | 0-1 | 2026-11-22 | `.\gradlew.bat test --tests 'gift.acceptance.CucumberTest' --rerun-tasks` | 명령 전체 19.5초, 테스트 13.1초 | 47개 중 통과 47, 실패 0 | AI가 실행 |
+| 1-1 | 2026-11-22 | `.\gradlew.bat test --tests 'gift.acceptance.CucumberTest' --rerun-tasks` | 명령 전체 15.6초, 테스트 11.1초 | 47개 중 통과 47, 실패 0 | AI가 실행 |
 - 0-1 메모: 첫 시나리오(23-1)만 7.9초다. 서버를 띄우는 시간이 함께 잡힌 것으로 보인다. 나머지는 0.03~1.1초다.
