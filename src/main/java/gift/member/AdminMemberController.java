@@ -48,7 +48,7 @@ public class AdminMemberController {
 
     @GetMapping("/{id}/edit")
     public String editForm(@PathVariable Long id, Model model) {
-        final Member member = memberService.getMemberForAdmin(id);
+        Member member = memberService.getMemberForAdmin(id);
         model.addAttribute("member", member);
         return "member/edit";
     }

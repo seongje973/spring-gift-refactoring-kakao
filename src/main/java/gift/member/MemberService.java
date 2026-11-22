@@ -20,8 +20,8 @@ public class MemberService {
             throw new IllegalArgumentException("Email is already registered.");
         }
 
-        final Member member = memberRepository.save(new Member(request.email(), request.password()));
-        final String token = jwtProvider.createToken(member.getEmail());
+        Member member = memberRepository.save(new Member(request.email(), request.password()));
+        String token = jwtProvider.createToken(member.getEmail());
         return new TokenResponse(token);
     }
 
@@ -47,13 +47,13 @@ public class MemberService {
     }
 
     public void updateMemberForAdmin(Long id, String email, String password) {
-        final Member member = getMemberForAdmin(id);
+        Member member = getMemberForAdmin(id);
         member.update(email, password);
         memberRepository.save(member);
     }
 
     public void chargePointForAdmin(Long id, int amount) {
-        final Member member = getMemberForAdmin(id);
+        Member member = getMemberForAdmin(id);
         member.chargePoint(amount);
         memberRepository.save(member);
     }
@@ -63,7 +63,7 @@ public class MemberService {
     }
 
     public TokenResponse login(MemberRequest request) {
-        final Member member = memberRepository
+        Member member = memberRepository
                 .findByEmail(request.email())
                 .orElseThrow(() -> new IllegalArgumentException("Invalid email or password."));
 
@@ -71,7 +71,7 @@ public class MemberService {
             throw new IllegalArgumentException("Invalid email or password.");
         }
 
-        final String token = jwtProvider.createToken(member.getEmail());
+        String token = jwtProvider.createToken(member.getEmail());
         return new TokenResponse(token);
     }
 }

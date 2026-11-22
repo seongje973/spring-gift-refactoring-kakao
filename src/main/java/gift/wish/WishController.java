@@ -1,6 +1,7 @@
 package gift.wish;
 
 import gift.auth.AuthenticationResolver;
+import gift.member.Member;
 import jakarta.validation.Valid;
 import java.net.URI;
 import org.springframework.data.domain.Page;
@@ -29,23 +30,23 @@ public class WishController {
     @GetMapping
     public ResponseEntity<Page<WishResponse>> getWishes(
             @RequestHeader("Authorization") String authorization, Pageable pageable) {
-        var member = authenticationResolver.extractMember(authorization);
+        Member member = authenticationResolver.extractMember(authorization);
         if (member == null) {
             return ResponseEntity.status(401).build();
         }
-        var wishes = wishService.getWishes(member, pageable);
+        Page<WishResponse> wishes = wishService.getWishes(member, pageable);
         return ResponseEntity.ok(wishes);
     }
 
     @PostMapping
     public ResponseEntity<WishResponse> addWish(
             @RequestHeader("Authorization") String authorization, @Valid @RequestBody WishRequest request) {
-        var member = authenticationResolver.extractMember(authorization);
+        Member member = authenticationResolver.extractMember(authorization);
         if (member == null) {
             return ResponseEntity.status(401).build();
         }
 
-        var result = wishService.addWish(member, request);
+        WishAddResult result = wishService.addWish(member, request);
         if (!result.created()) {
             return ResponseEntity.ok(result.wish());
         }
@@ -57,7 +58,7 @@ public class WishController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> removeWish(
             @RequestHeader("Authorization") String authorization, @PathVariable Long id) {
-        var member = authenticationResolver.extractMember(authorization);
+        Member member = authenticationResolver.extractMember(authorization);
         if (member == null) {
             return ResponseEntity.status(401).build();
         }

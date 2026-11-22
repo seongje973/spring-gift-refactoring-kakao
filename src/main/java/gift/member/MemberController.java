@@ -27,13 +27,13 @@ public class MemberController {
 
     @PostMapping("/register")
     public ResponseEntity<TokenResponse> register(@Valid @RequestBody MemberRequest request) {
-        final TokenResponse token = memberService.register(request);
+        TokenResponse token = memberService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(token);
     }
 
     @PostMapping("/login")
     public ResponseEntity<TokenResponse> login(@Valid @RequestBody MemberRequest request) {
-        final TokenResponse token = memberService.login(request);
+        TokenResponse token = memberService.login(request);
         return ResponseEntity.ok(token);
     }
 
