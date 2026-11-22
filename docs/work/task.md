@@ -231,7 +231,7 @@
 
 | 번호 | 작업 | 관련 | 지킬 것 | 확인 |
 |---|---|---|---|---|
-| 2-1 | `ProductService`를 만들고 목록, 조회 옮기기 | S-1 | 없는 상품은 404 | `product-view.feature` |
+| 2-1 | `ProductService`를 만들고 목록, 조회 옮기기 | S-1 | 없는 상품은 404 | `product-view.feature`. 완료 (2026-11-22, [`09-product-read-service/task.md`](09-product-read-service/task.md)) |
 | 2-2 | 등록 옮기기 | S-1, S-5 | 상품명 검사를 먼저 하고 400과 메시지 본문. "카카오" 허용 여부는 호출하는 쪽이 넘긴다 | `product.feature` |
 | 2-3 | 수정 옮기기 | S-1 | 상품명 검사, 카테고리 확인, 상품 확인 순서 | `product-update.feature` |
 | 2-4 | 삭제 옮기기 | S-1 | 204 | `product-delete.feature` |
