@@ -48,21 +48,10 @@ public class OptionController {
         @PathVariable Long productId,
         @Valid @RequestBody OptionRequest request
     ) {
-        validateName(request.name());
-
-        Product product = productRepository.findById(productId).orElse(null);
-        if (product == null) {
-            return ResponseEntity.notFound().build();
-        }
-
-        if (optionRepository.existsByProductIdAndName(productId, request.name())) {
-            throw new IllegalArgumentException("이미 존재하는 옵션명입니다.");
-        }
-
-        Option saved = optionRepository.save(new Option(product, request.name(), request.quantity()));
-        URI location = URI.create("/api/products/" + productId + "/options/" + saved.getId());
+        OptionResponse saved = optionService.createOption(productId, request);
+        URI location = URI.create("/api/products/" + productId + "/options/" + saved.id());
         return ResponseEntity.created(location)
-            .body(OptionResponse.from(saved));
+            .body(saved);
     }
 
     @DeleteMapping(path = "/{optionId}")
@@ -87,13 +76,6 @@ public class OptionController {
 
         optionRepository.delete(option);
         return ResponseEntity.noContent().build();
-    }
-
-    private void validateName(String name) {
-        List<String> errors = OptionNameValidator.validate(name);
-        if (!errors.isEmpty()) {
-            throw new IllegalArgumentException(String.join(", ", errors));
-        }
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
