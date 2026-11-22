@@ -18,15 +18,21 @@ import java.util.NoSuchElementException;
 public class AdminProductController {
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
+    private final ProductService productService;
 
-    public AdminProductController(ProductRepository productRepository, CategoryRepository categoryRepository) {
+    public AdminProductController(
+        ProductRepository productRepository,
+        CategoryRepository categoryRepository,
+        ProductService productService
+    ) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
+        this.productService = productService;
     }
 
     @GetMapping
     public String list(Model model) {
-        model.addAttribute("products", productRepository.findAll());
+        model.addAttribute("products", productService.getAllProducts());
         return "product/list";
     }
 
@@ -93,7 +99,7 @@ public class AdminProductController {
 
     @PostMapping("/{id}/delete")
     public String delete(@PathVariable Long id) {
-        productRepository.deleteById(id);
+        productService.deleteProduct(id);
         return "redirect:/admin/products";
     }
 

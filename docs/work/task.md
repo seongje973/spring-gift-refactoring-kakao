@@ -236,7 +236,7 @@
 | 2-2 | 등록 옮기기 | S-1, S-5 | 상품명 검사를 먼저 하고 400과 메시지 본문. "카카오" 허용 여부는 호출하는 쪽이 넘긴다 | `product.feature`. 완료 (2026-11-22, [`10-product-create-service/task.md`](10-product-create-service/task.md)) |
 | 2-3 | 수정 옮기기 | S-1 | 상품명 검사, 카테고리 확인, 상품 확인 순서 | `product-update.feature`. 완료 (2026-11-22, [`11-product-update-service/task.md`](11-product-update-service/task.md)) |
 | 2-4 | 삭제 옮기기 | S-1 | 204 | `product-delete.feature`. 완료 (2026-11-22, [`12-product-delete-service/task.md`](12-product-delete-service/task.md)) |
-| 2-5 | 관리자 상품 화면의 목록, 삭제가 `ProductService` 쓰기 | S-1 | 302와 이동 주소 | `admin-product-list.feature`, `admin-product-delete.feature` |
+| 2-5 | 관리자 상품 화면의 목록, 삭제가 `ProductService` 쓰기 | S-1 | 302와 이동 주소 | `admin-product-list.feature`, `admin-product-delete.feature`. 완료 (2026-11-22, [`13-admin-product-list-delete-service/task.md`](13-admin-product-list-delete-service/task.md)) |
 | 2-6 | 관리자 상품 화면의 등록, 수정이 `ProductService` 쓰기 | S-1, S-5 | "카카오" 상품명 허용, 상품명 오류는 화면 200, 없는 카테고리는 `NoSuchElementException`(500) | `admin-product-create.feature`, `admin-product-update.feature`. 수정 화면 열기(`GET /admin/products/{id}/edit`)는 직접 확인 필요 |
 
 ### 3. 옵션

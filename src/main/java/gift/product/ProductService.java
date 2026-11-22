@@ -23,6 +23,10 @@ public class ProductService {
         return productRepository.findAll(pageable).map(ProductResponse::from);
     }
 
+    public List<Product> getAllProducts() {
+        return productRepository.findAll();
+    }
+
     public ProductResponse getProduct(Long id) {
         Product product = productRepository.findById(id)
             .orElseThrow(() -> new NotFoundException("Product not found. id=" + id));
