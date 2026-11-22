@@ -111,11 +111,12 @@
   - `POST /api/categories`: 201 (로그인 토큰 없이도 성공)
   - `PUT /api/categories/{id}`: 200 (로그인 토큰 없이도 성공), 목록에 바뀐 이름
   - `DELETE /api/categories/{id}`: 204
-  - 등록하면 목록에 나오고(201), 카테고리 1 이름 수정은 200, 새로 등록한 카테고리 삭제는 204 뒤 목록에서 사라짐 (AI가 실행, 사용자가 결과 확인)- 비고: ⚠ 등록, 수정, 삭제 모두 로그인 토큰 없이 누구나 할 수 있다(open-questions 15번)
+  - 등록하면 목록에 나오고(201), 카테고리 1 이름 수정은 200, 새로 등록한 카테고리 삭제는 204 뒤 목록에서 사라짐 (AI가 실행, 사용자가 결과 확인)
+  - 없는 카테고리(99) 수정은 404, 빈 본문, 목록 그대로 (AI가 실행, 사용자가 결과 확인)- 비고: ⚠ 등록, 수정, 삭제 모두 로그인 토큰 없이 누구나 할 수 있다(open-questions 15번)
 
 ### 인수 조건
 
-인수 조건: `src/test/resources/features/category.feature` (10-1~10-3)
+인수 조건: `src/test/resources/features/category.feature` (10-1~10-4)
 
 ## 11. 관리자는 상품에 옵션을 등록한다 (왜: 확인 필요)
 - API: `POST /api/products/{productId}/options`

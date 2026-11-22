@@ -24,6 +24,11 @@ public class CommonSteps {
         assertThat(context.lastResponse().asString()).contains(text);
     }
 
+    @Then("^응답 본문이 비어 있다$")
+    public void bodyIsEmpty() {
+        assertThat(context.lastResponse().asString()).isEmpty();
+    }
+
     /**
      * 관리자 화면은 302로 목록 화면에 돌려보낸다. Location은 절대 주소라서 끝부분만 비교한다.
      */

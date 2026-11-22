@@ -24,5 +24,11 @@ Content-Type: application/json
 ### 10-3. 삭제 (기대: 204)
 DELETE {{baseUrl}}/api/categories/{{created.response.body.id}}
 
+### 10-4. 없는 카테고리 99 수정 (기대: 404, 빈 본문)
+PUT {{baseUrl}}/api/categories/99
+Content-Type: application/json
+
+{"name": "디지털", "color": "#1E90FF", "imageUrl": "https://example.com/c.png"}
+
 ### 목록 확인
 GET {{baseUrl}}/api/categories

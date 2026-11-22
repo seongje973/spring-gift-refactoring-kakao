@@ -64,6 +64,20 @@ public class CategorySteps {
         );
     }
 
+    /**
+     * 없는 카테고리처럼 지금 값을 읽을 수 없을 때 쓴다. 요청 형식 검사를 지나도록 이미지 URL도 함께 보낸다.
+     */
+    @When("^로그인 토큰 없이 카테고리 (\\d+)(?:을|를) 이름 \"([^\"]*)\", 색 \"([^\"]*)\"(?:으로|로) 수정한다$")
+    public void updateCategory(long id, String name, String color) {
+        context.setLastResponse(
+            given()
+                .contentType(ContentType.JSON)
+                .body(Map.of("name", name, "color", color, "imageUrl", "https://example.com/c.png"))
+            .when()
+                .put("/api/categories/{id}", id)
+        );
+    }
+
     @When("^로그인 토큰 없이 방금 등록한 카테고리를 삭제한다$")
     public void deleteCreatedCategory() {
         context.setLastResponse(
