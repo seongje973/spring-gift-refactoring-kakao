@@ -4,7 +4,6 @@ import gift.common.NotFoundException;
 import gift.product.Product;
 import gift.product.ProductRepository;
 import java.util.List;
-import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -24,7 +23,7 @@ public class OptionService {
 
         return optionRepository.findByProductId(productId).stream()
                 .map(OptionResponse::from)
-                .collect(Collectors.toList());
+                .toList();
     }
 
     public OptionResponse createOption(Long productId, OptionRequest request) {

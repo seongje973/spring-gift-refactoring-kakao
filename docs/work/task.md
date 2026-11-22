@@ -325,7 +325,7 @@
 | 8-8 | 지역 변수 표기를 "정한 것"대로 통일 (`var`을 쓰는 `WishController`, `OrderController`, `KakaoMessageClient`, `final`을 쓰는 4개 파일) | | | 인수 테스트. `KakaoMessageClient`는 직접 확인 필요. 카카오 관련 파일을 뺀 부분 완료 (2026-11-22, [`37-unify-local-variable-style/task.md`](37-unify-local-variable-style/task.md)). `OrderController`, `KakaoMessageClient`는 6-3, 6-4 뒤에 |
 | 8-9 | `@RequestMapping(path = ...)`를 `@RequestMapping("...")`로 통일 (`KakaoAuthController`, `OptionController`) | | 주소는 그대로 | 인수 테스트. 카카오 로그인은 직접 확인 필요. `OptionController` 완료 (2026-11-22, [`38-unify-mapping-path-style/task.md`](38-unify-mapping-path-style/task.md)). `KakaoAuthController`는 7-1 뒤에 |
 | 8-10 | `ResponseEntity.status(401)`, `status(403)`을 `HttpStatus` 상수로 통일 (`OrderController`, `WishController`) | | 상태 코드와 빈 본문 그대로 | 인수 테스트. `WishController`와 `ServiceExceptionHandler` 완료 (2026-11-22, [`39-use-httpstatus-constants/task.md`](39-use-httpstatus-constants/task.md)). `OrderController`는 6-3 뒤에 |
-| 8-11 | `Collectors.toList()`를 `.toList()`로 통일 (`OptionController`, 3-1 뒤에는 `OptionService`) | | 응답 JSON은 같다. 돌려주는 목록을 고칠 수 없게 되는 차이는 응답에 드러나지 않는다 | 인수 테스트 |
+| 8-11 | `Collectors.toList()`를 `.toList()`로 통일 (`OptionController`, 3-1 뒤에는 `OptionService`) | | 응답 JSON은 같다. 돌려주는 목록을 고칠 수 없게 되는 차이는 응답에 드러나지 않는다 | 인수 테스트. 완료 (2026-11-22, [`40-use-stream-tolist/task.md`](40-use-stream-tolist/task.md)) |
 | 8-12 | 클래스 주석 통일 (`@author brian.kim`, `@since 1.0`이 `auth`, `member` 패키지의 8개 파일에만 있음) | | 시작할 때 방법을 묻는다 | 코드 읽기 |
 
 **용어 사전에 맞추는 이름** (코드 안의 이름만 바꾼다)
