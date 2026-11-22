@@ -291,7 +291,8 @@
 
 프로젝트 전반의 스타일 불일치를 정리하고, 코드 안의 이름을 용어 사전(`docs/glossary.md`)에 맞춘다. 도구로 해결할 수 있는 스타일은 포매터와 린트를 쓴다.
 
-- **순서는 아직 정하지 않았다.** 서비스 계층 추출(1~7)의 앞에 할지 뒤에 할지는 이 묶음을 시작할 때 사용자에게 다시 묻는다. 추천은 추출 뒤다. 포매터를 먼저 하면 추출과 같은 줄을 두 번 고치게 된다.
+- **순서** (사용자 결정, 2026-11-22): 카카오 관련 6-1, 6-3, 6-4, 7-1이 남은 채로 지금 시작한다. 카카오 관련 파일(`OrderController`, `KakaoMessageClient`, `KakaoAuthController`, `KakaoLoginClient`, `KakaoLoginProperties`)에는 포매터(8-3)만 적용하고, 사람이 고치는 단위(8-7~8-16)에서는 뺀다. 그 파일들은 추출이 끝난 뒤에 다시 본다.
+- **포매터 검사** (사용자 결정, 2026-11-22): 8-2에서는 설정만 넣고 `check`에서는 빼 둔다(`enforceCheck = false`). 포매터를 모두 적용한 뒤 마지막 단위(8-17)에서 검사를 켠다. 그래서 모든 커밋에서 `./gradlew build`가 통과한다.
 - 한 단위에는 규칙 하나만 담는다.
 - 용어 사전에 맞추는 이름은 코드 안의 이름만 바꾼다. JSON 필드, DB 컬럼, 관리자 화면 템플릿이 읽는 엔티티 속성(`product.name`, `member.point` 등)처럼 사용자가 보는 이름은 바꾸지 않는다(B의 T-6, T-7).
 - `orElse(null)`과 null 검사는 서비스로 옮기면서 0-2의 새 예외로 바뀌므로 따로 단위를 만들지 않았다.
@@ -310,7 +311,7 @@
 | 번호 | 작업 | 관련 | 지킬 것 | 확인 |
 |---|---|---|---|---|
 | 8-1 | `.editorconfig` 추가 (UTF-8, LF, 4칸 들여쓰기, 파일 끝 줄바꿈) | | 코드는 바꾸지 않는다 | 인수 테스트 |
-| 8-2 | Spotless와 palantir-java-format 설정을 `build.gradle.kts`에 추가. 적용은 아직 하지 않는다 | | `./gradlew build`가 `spotlessCheck` 때문에 실패할 수 있다. 실패하면 8-3까지 같이 할지 묻는다 | 빌드, 인수 테스트 |
+| 8-2 | Spotless와 palantir-java-format 설정을 `build.gradle.kts`에 추가. 적용은 아직 하지 않는다 | | `enforceCheck = false`로 `check`에서 빼 둔다. 검사는 8-17에서 켠다 | 빌드, 인수 테스트 |
 | 8-3 | 포매터를 `src/main`에 적용 (`spotlessApply`) | | 줄 모양만 바뀐다. 바뀐 파일 수와 줄 수를 보여 준다 | 인수 테스트 |
 | 8-4 | 포매터를 `src/test`에 적용 | | RestAssured의 given, when, then 들여쓰기가 어떻게 바뀌는지 먼저 보여 주고 확인받는다 | 인수 테스트 |
 | 8-5 | Checkstyle 설정 추가. 위반 목록만 보고하고 고치지 않는다 | | 빌드가 실패하지 않도록 처음에는 경고로 둔다 | 빌드 |
@@ -334,7 +335,13 @@
 | 8-13 | `Option`의 `quantity`, `getQuantity()`, `subtractQuantity()`를 재고(stock) 이름으로 | | `@Column(name = "quantity")`로 DB 컬럼 유지. `OptionRequest`, `OptionResponse`의 JSON 필드 `quantity` 유지 | 인수 테스트 (재고를 보는 6-1, 11-1, 16-1~16-3) |
 | 8-14 | 주문 처리의 지역 변수 `price`를 `totalPrice`(주문 금액)로 | S-5 | 6-1과 겹치면 6-1 뒤에 한다 | 인수 테스트 |
 | 8-15 | `sendKakaoMessageIfPossible`, `KakaoMessageClient`를 주문 알림(order notification) 이름으로 | S-7 | 6-4 뒤에 한다. 카카오 API 주소와 알림 문구는 그대로 | 인수 테스트 없음. 직접 확인 필요 |
-| 8-16 | 주석의 "JWT token", "service JWT", "access token"을 로그인 토큰, 카카오 액세스 토큰으로 (`JwtProvider`, `TokenResponse`, `KakaoAuthController`) | | 주석만 바꾼다 | 코드 읽기 |
+| 8-16 | 주석의 "JWT token", "service JWT", "access token"을 로그인 토큰, 카카오 액세스 토큰으로 (`JwtProvider`, `TokenResponse`, `KakaoAuthController`) | | 주석만 바꾼다. `KakaoAuthController`는 7-1 뒤에 한다 | 코드 읽기 |
+
+**마지막 단위**
+
+| 번호 | 작업 | 관련 | 지킬 것 | 확인 |
+|---|---|---|---|---|
+| 8-17 | 포매터 검사 켜기(`enforceCheck`를 지워서 `check`에 `spotlessCheck`가 들어가게 함) | | 8-3, 8-4로 모든 파일에 포매터를 적용한 뒤에 한다. 켠 뒤 `./gradlew build`가 통과해야 한다 | 빌드 |
 
 ### 9. 불필요 코드 제거
 
