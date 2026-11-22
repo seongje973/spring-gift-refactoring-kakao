@@ -9,6 +9,9 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.http.ContentType;
 import io.restassured.path.json.JsonPath;
+import io.restassured.response.Response;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public class OrderSteps {
@@ -65,14 +68,70 @@ public class OrderSteps {
         assertThat(body.getString("message")).isEqualTo(message);
     }
 
-    private void placeOrder(String member, Map<String, Object> body) {
+    @When("^(user1|user2)(?:이|가) 주문 내역을 조회한다$")
+    public void getOrders(String member) {
         context.setLastResponse(
             given()
                 .header("Authorization", context.authorizationOf(member))
-                .contentType(ContentType.JSON)
-                .body(body)
             .when()
-                .post("/api/orders")
+                .get("/api/orders")
         );
+    }
+
+    @Then("^응답의 주문 번호는 (\\d+(?:, \\d+)*)(?:이다|다)$")
+    public void responseOrderIdsAre(String ids) {
+        List<Long> actual = context.lastResponse().jsonPath().getList("content.id", Long.class);
+        assertThat(actual).containsExactlyInAnyOrderElementsOf(parseIds(ids));
+    }
+
+    @Then("^응답의 주문 (\\d+)(?:은|는) 옵션 (\\d+), 주문 수량 (\\d+), 주문 메시지 \"([^\"]*)\"(?:이다|다)$")
+    public void responseOrderInListIs(long orderId, long optionId, int quantity, String message) {
+        Map<String, Object> order = context.lastResponse().jsonPath()
+            .param("orderId", orderId)
+            .get("content.find { it.id == orderId }");
+
+        assertThat(order).as("응답의 주문 %d", orderId).isNotNull();
+        assertThat(((Number) order.get("optionId")).longValue()).isEqualTo(optionId);
+        assertThat(((Number) order.get("quantity")).intValue()).isEqualTo(quantity);
+        assertThat(order.get("message")).isEqualTo(message);
+    }
+
+    @Then("^(user1|user2)의 주문 번호는 (\\d+(?:, \\d+)*)(?:와|과) 이번에 성공한 주문의 번호다$")
+    public void orderIdsAreWithCreated(String member, String ids) {
+        List<Long> created = context.remembered("주문");
+        assertThat(created).as("이번 시나리오에서 201로 만들어진 주문").isNotEmpty();
+
+        List<Long> expected = new ArrayList<>(parseIds(ids));
+        expected.addAll(created);
+
+        List<Long> actual = given()
+            .header("Authorization", context.authorizationOf(member))
+        .when()
+            .get("/api/orders")
+        .then()
+            .statusCode(200)
+            .extract()
+            .jsonPath()
+            .getList("content.id", Long.class);
+
+        assertThat(actual).containsExactlyInAnyOrderElementsOf(expected);
+    }
+
+    private void placeOrder(String member, Map<String, Object> body) {
+        Response response = given()
+            .header("Authorization", context.authorizationOf(member))
+            .contentType(ContentType.JSON)
+            .body(body)
+        .when()
+            .post("/api/orders");
+
+        if (response.statusCode() == 201) {
+            context.remember("주문", response.jsonPath().getLong("id"));
+        }
+        context.setLastResponse(response);
+    }
+
+    private static List<Long> parseIds(String ids) {
+        return ScenarioContext.ids(ids);
     }
 }

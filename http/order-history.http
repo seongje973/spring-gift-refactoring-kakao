@@ -1,0 +1,35 @@
+# 스토리 17. 회원은 자기 주문 내역을 본다
+# 인수 조건: src/test/resources/features/order-history.feature (17-1~17-2)
+# 앱을 새로 켠 초기 데이터 상태에서 위에서부터 차례로 보낸다.
+# 17-2는 user1의 포인트와 재고를 바꾸므로, 다시 보려면 앱을 다시 켠다.
+
+@baseUrl = http://localhost:8080
+
+### user1 로그인 (아래 요청들이 이 응답의 로그인 토큰을 쓴다)
+# @name login
+POST {{baseUrl}}/api/members/login
+Content-Type: application/json
+
+{"email": "user1@example.com", "password": "password1"}
+
+### 17-1. user1의 주문 내역 (기대: 200, 주문 번호 1, 2. 주문 1은 옵션 3, 주문 수량 1, 주문 메시지 "생일 축하해! 🎉") (확인 안 함)
+GET {{baseUrl}}/api/orders
+Authorization: Bearer {{login.response.body.token}}
+
+### 17-2. 첫 번째 주문 (기대: 201. 응답의 id를 기억해 둔다)
+POST {{baseUrl}}/api/orders
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{"optionId": 1, "quantity": 1}
+
+### 17-2. 두 번째 주문, 포인트 부족 (기대: 500)
+POST {{baseUrl}}/api/orders
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{"optionId": 1, "quantity": 1}
+
+### 17-2. 주문 내역 다시 보기 (기대: 주문 번호 1, 2와 첫 번째 주문의 id. 모두 3건)
+GET {{baseUrl}}/api/orders
+Authorization: Bearer {{login.response.body.token}}

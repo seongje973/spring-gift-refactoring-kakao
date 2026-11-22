@@ -1,0 +1,17 @@
+# 스토리 11. 인수 조건: src/test/resources/features/option-create.feature (11-1~11-2)
+@baseUrl = http://localhost:8080
+
+### 11-1. 옵션 등록 (기대: 201)
+POST {{baseUrl}}/api/products/1/options
+Content-Type: application/json
+
+{"name": "골드 / M2 Max", "quantity": 3}
+
+### 11-2. 이미 있는 옵션명 (기대: 400, 이미 존재하는 옵션명입니다.) (확인 안 함)
+POST {{baseUrl}}/api/products/1/options
+Content-Type: application/json
+
+{"name": "실버 / M1 Max", "quantity": 3}
+
+### 옵션 목록 확인
+GET {{baseUrl}}/api/products/1/options

@@ -1,0 +1,23 @@
+# 스토리 14. 인수 조건: src/test/resources/features/wish-add.feature (14-1~14-2)
+@baseUrl = http://localhost:8080
+
+### user1 로그인
+# @name login
+POST {{baseUrl}}/api/members/login
+Content-Type: application/json
+
+{"email": "user1@example.com", "password": "password1"}
+
+### 14-1. 상품 5 담기 (기대: 201)
+POST {{baseUrl}}/api/wishes
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{"productId": 5}
+
+### 14-2. 이미 담은 상품 1 다시 담기 (기대: 200, 위시 1)
+POST {{baseUrl}}/api/wishes
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{"productId": 1}

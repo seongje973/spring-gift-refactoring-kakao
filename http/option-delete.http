@@ -1,0 +1,8 @@
+# 스토리 12. 인수 조건: src/test/resources/features/option-delete.feature (12-1~12-2)
+@baseUrl = http://localhost:8080
+
+### 12-1. 상품 1의 옵션 2 삭제 (기대: 204)
+DELETE {{baseUrl}}/api/products/1/options/2
+
+### 12-2. 옵션이 하나뿐인 상품 5의 옵션 7 삭제 (기대: 400) (확인 안 함)
+DELETE {{baseUrl}}/api/products/5/options/7

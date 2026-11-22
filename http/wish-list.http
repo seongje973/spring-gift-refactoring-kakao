@@ -1,0 +1,13 @@
+# 스토리 13. 인수 조건: src/test/resources/features/wish-list.feature (13-1)
+@baseUrl = http://localhost:8080
+
+### user2 로그인
+# @name login
+POST {{baseUrl}}/api/members/login
+Content-Type: application/json
+
+{"email": "user2@example.com", "password": "password2"}
+
+### 13-1. user2의 위시 목록 (기대: 200, 위시 3, 4)
+GET {{baseUrl}}/api/wishes
+Authorization: Bearer {{login.response.body.token}}

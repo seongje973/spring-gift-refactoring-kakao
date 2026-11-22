@@ -1,0 +1,15 @@
+# 스토리 9. 인수 조건: src/test/resources/features/product-delete.feature (9-1)
+@baseUrl = http://localhost:8080
+
+### 9-1. (준비) 삭제할 상품 등록 (기대: 201)
+# @name created
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{"name": "무지개 우산", "price": 12000, "imageUrl": "https://example.com/a.png", "categoryId": 1}
+
+### 9-1. 로그인 토큰 없이 삭제 (기대: 204)
+DELETE {{baseUrl}}/api/products/{{created.response.body.id}}
+
+### 9-1. 다시 조회 (기대: 404)
+GET {{baseUrl}}/api/products/{{created.response.body.id}}

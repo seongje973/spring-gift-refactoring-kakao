@@ -1,0 +1,8 @@
+# 스토리 6. 인수 조건: src/test/resources/features/option-view.feature (6-1~6-2)
+@baseUrl = http://localhost:8080
+
+### 6-1. 상품 1의 옵션 목록 (기대: 200, 옵션 1 재고 10, 옵션 2 재고 5)
+GET {{baseUrl}}/api/products/1/options
+
+### 6-2. 없는 상품의 옵션 목록 (기대: 404) (확인 안 함)
+GET {{baseUrl}}/api/products/99/options

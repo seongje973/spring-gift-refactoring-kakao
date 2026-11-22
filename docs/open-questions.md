@@ -3,7 +3,6 @@
 리팩터링 전에 "의도된 작동인지, 고쳐야 할 작동인지" 결정이 필요한 항목을 모은 문서다.
 여기서는 작동을 기록만 하고, 어떻게 고칠지는 정하지 않는다.
 
-- 기준 브랜치: `M32k`
 - 작성일: 2026-11-22
 - 코드 위치는 `파일:줄` 형식으로 적는다.
 - 2단계에서 인수 테스트로 지금 작동을 고정한 항목에는 **인수 테스트** 줄에 시나리오 번호를 적는다. 고정했다고 결정된 것은 아니다. 상태는 그대로 미결정이다.
@@ -40,8 +39,8 @@
 - **확인한 방법**: curl로 같은 주문을 두 번째로 보낸 뒤 재고를 확인함.
   - 초기 데이터의 user2(포인트 3,000,000)로 한 번에 주문해도 같은 작동
 - **이유가 코드에 있는지**: 없음. 작동을 만드는 코드는 다음과 같다.
-  - 재고를 줄이고 바로 저장한다: `option.subtractQuantity(...)` → `optionRepository.save(option)`(`OrderController.java:87-88`).
-  - 그다음 포인트를 줄일 때 예외가 난다: `member.deductPoint(price)`(`OrderController.java:92`) → `throw new IllegalArgumentException("포인트가 부족합니다.")`(`src/main/java/gift/member/Member.java:61-63`).
+  - 재고를 줄이고 바로 저장한다: `option.subtractQuantity(...)` 다음에 `optionRepository.save(option)`를 부른다(`OrderController.java:87-88`).
+  - 그다음 포인트를 줄일 때 예외가 난다: `member.deductPoint(price)`(`OrderController.java:92`)에서 `throw new IllegalArgumentException("포인트가 부족합니다.")`(`src/main/java/gift/member/Member.java:61-63`).
   - `createOrder`와 `OrderController`에 `@Transactional`이 없다. 프로젝트 전체에도 `@Transactional`이 없어서, 앞에서 저장한 재고 변경이 되돌려지지 않는다.
   - 500인 이유: `OrderController`에는 `@ExceptionHandler`가 없고, 프로젝트에 `@ControllerAdvice`도 없다. 그래서 `IllegalArgumentException`이 400으로 바뀌지 않는다. `ProductController`와 `MemberController`에는 컨트롤러별 400 처리기가 있다.
 - **인수 테스트**: `src/test/resources/features/order.feature` 16-2 (500, 재고는 줄어든 채 남음)
@@ -63,7 +62,7 @@
 - **확인한 방법**: curl로 user1의 로그인 토큰을 넣어 `DELETE /api/wishes/3`을 보낸 뒤 위시가 남아 있는지 확인함.
 - **이유가 코드에 있는지**: 소유자 확인 코드는 있지만, 의도를 설명하는 주석은 없다.
   - `if (!wish.getMemberId().equals(member.getId())) return 403`(`src/main/java/gift/wish/WishController.java:95-97`).
-  - 확인 순서는 401(인증) → 404(위시 없음) → 403(소유자 아님)이다(`WishController.java:85-97`). 그래서 다른 사람의 위시 id가 있는지 없는지가 404와 403의 차이로 드러난다.
+  - 확인 순서는 401(인증), 404(위시 없음), 403(소유자 아님)이다(`WishController.java:85-97`). 그래서 다른 사람의 위시 id가 있는지 없는지가 404와 403의 차이로 드러난다.
   - 초기 데이터에서 위시 id 3은 member 3(user2)의 것이다(`V2__Insert_default_data.sql:32-33`).
 - **인수 테스트**: `src/test/resources/features/wish.feature` 15-1 (403, 위시는 그대로)
 - **상태**: 미결정 (현재 작동을 정책으로 확정할지, 404로 숨길지 결정 필요)
@@ -76,6 +75,7 @@
   - 한국어: `ProductNameValidator`(`src/main/java/gift/product/ProductNameValidator.java:23,28,32,36`), `Option.subtractQuantity`(`src/main/java/gift/option/Option.java:41`), `Member.deductPoint`(`Member.java:59,62`)
   - 영어: `Member.chargePoint`의 `"Amount must be greater than zero."`(`Member.java:51`), `MemberController`의 `"Email is already registered."`, `"Invalid email or password."`(`MemberController.java:36,47,50`), `AdminMemberController`의 `"Member not found. id=..."`(`AdminMemberController.java:46,57,69,81`)
   - 같은 `Member` 클래스 안에서도 충전 메시지는 영어, 차감 메시지는 한국어다(`Member.java:51` vs `:59`).
+- **인수 테스트**: `src/test/resources/features/member.feature` 1-2, `src/test/resources/features/login.feature` 2-2, 2-3 (영어 메시지)
 - **상태**: 미결정
 
 ### 7. 초기 데이터의 비밀번호가 평문으로 저장돼 있다
@@ -150,14 +150,14 @@
 
 ### 15. 카테고리 등록, 수정, 삭제가 로그인 토큰 없이 성공한다
 
-> 15–17번은 B 섹션 14번 다음 번호로 매겼다.
+> 15~17번은 B 섹션 14번 다음 번호로 매겼다.
 
 - **작동**: `POST /api/categories`, `PUT /api/categories/{id}`, `DELETE /api/categories/{id}`를 `Authorization` 헤더 없이 보내도 성공한다. 등록은 201 Created, 수정은 200 OK, 삭제는 204 No Content가 오고, 실제로 반영된다.
 - **확인한 방법**: 직접 curl로 확인함.
   - 등록: 로그인 토큰 없이 카테고리를 등록하자 201과 id 6이 왔다.
   - 수정: 로그인 토큰 없이 `PUT`을 보내자 200이 왔다. 그 뒤 목록에 바뀐 이름이 나왔다.
   - 삭제: 로그인 토큰 없이 id 6을 삭제하자 204가 왔다. 그 뒤 목록에서 사라졌다.
-  - 이전 확인에서 등록한 테스트 카테고리 id 4도 로그인 토큰 없이 삭제했고, 204가 왔다. 지금 카테고리 목록에는 초기 데이터 id 1–3만 있다.
+  - 이전 확인에서 등록한 테스트 카테고리 id 4도 로그인 토큰 없이 삭제했고, 204가 왔다. 지금 카테고리 목록에는 초기 데이터 id 1~3만 있다.
 - **이유가 코드에 있는지**: 없음.
   - `CategoryController`의 등록 `createCategory`(`src/main/java/gift/category/CategoryController.java:34-39`), 수정 `updateCategory`(`:41-54`), 삭제 `deleteCategory`(`:56-60`)는 모두 `Authorization` 헤더를 받지 않고 인증도 확인하지 않는다.
   - 1번과 원인이 같다. 공통 인증 장치가 없고, 인증을 일부러 뺐다는 주석도 없다.
@@ -213,7 +213,7 @@
   - 막는 이유는 메시지에 있다: `"\"카카오\"가 포함된 상품명은 담당 MD와 협의한 경우에만 사용할 수 있습니다."`(`src/main/java/gift/product/ProductNameValidator.java:35-37`)
   - 다르게 처리하는 코드: API는 `validate(name)`(`src/main/java/gift/product/ProductController.java:91`)를 호출하고, 이 메서드는 `allowKakao = false`로 검사한다(`ProductNameValidator.java:15-17`). 관리자 화면은 `validate(name, true)`로 허용한다(`src/main/java/gift/product/AdminProductController.java:47,80`).
   - 관리자 화면이 "MD와 협의한 경우"에 해당한다는 설명은 코드에 없다. 관리자 화면에서 등록하면 협의를 거친 것으로 보는지는 확인이 필요하다.
-  - 참고: API의 상품 등록과 수정은 로그인 토큰 없이 된다(1번, 18번). `AdminProductController`에도 인증 확인 코드가 없다. 그래서 "카카오" 상품명 말고는 API와 관리자 화면 사이에 권한 차이가 없을 것으로 보인다. 관리자 상품 화면이 로그인 없이 열리는지는 요청으로 확인하지 않았다.
+  - 참고: API의 상품 등록과 수정은 로그인 토큰 없이 된다(1번, 18번). `AdminProductController`에도 인증 확인 코드가 없다. 그래서 "카카오" 상품명 말고는 API와 관리자 화면 사이에 권한 차이가 없을 것으로 보인다. 관리자 상품 화면(`GET /admin/products`)도 로그인 없이 열린다(AI가 실행, 사용자가 결과 확인. 인수 테스트 `admin-product-list.feature` 18-1).
 - **상태**: 미결정
 
 ### 21. 관리자 화면에서 이미 삭제한 회원을 수정하면 404가 아니라 500이 온다
@@ -240,6 +240,19 @@
   - 13번과 원인이 같다. 공통 인증 장치가 없고, 관리자 기능을 일부러 열어 뒀다는 주석도 없다.
   - 참고: 누구나 회원의 이메일과 비밀번호를 바꾸고, 포인트를 충전하고, 회원을 삭제할 수 있다.
 - **상태**: 미결정
+
+### 24. 관리자 화면에서 이미 가입한 이메일로 회원을 등록하면 200이 온다 (API 회원 가입은 400)
+
+> 23번은 B 섹션에 있다. 이 항목은 요청으로 확인해서 A 섹션에 24번으로 붙였다.
+
+- **작동**: 관리자 화면에서 이미 가입한 이메일(`user1@example.com`)로 회원을 등록하면, 등록 화면을 200으로 다시 보여 주고 화면에 `Email is already registered.`를 띄운다. 회원은 새로 생기지 않고, 기존 비밀번호도 그대로다. 같은 경우에 API 회원 가입(`POST /api/members/register`)은 400을 돌려준다.
+- **확인한 방법**: AI가 요청으로 확인함(AI가 실행, 사용자가 결과 확인). `POST /admin/members`에 `user1@example.com`, `other1234`를 보내자 200과 오류 문구가 왔다. 그 뒤 `password1`로 로그인하면 200이 왔다.
+- **이유가 코드에 있는지**: 화면에 오류를 보여 주는 코드는 있지만, 상태 코드를 200으로 두는 이유는 없다.
+  - `AdminMemberController.create`가 이메일 중복이면 `populateNewFormError(...)`로 오류를 모델에 넣고 `"member/new"` 화면을 그대로 돌려준다(`src/main/java/gift/member/AdminMemberController.java:45-48`). 상태 코드를 따로 정하지 않아서 200이 된다.
+  - 관리자 상품 화면도 상품명 오류일 때 같은 방식으로 등록 화면을 200으로 다시 보여 준다(`src/main/java/gift/product/AdminProductController.java:47-51`).
+  - API 회원 가입은 같은 경우에 `IllegalArgumentException`을 던지고, 컨트롤러의 처리기가 400으로 바꾼다(`src/main/java/gift/member/MemberController.java:35-37,57-60`).
+- **인수 테스트**: `src/test/resources/features/admin-member-create.feature` 23-2 (200, 오류 문구, 기존 비밀번호 그대로)
+- **상태**: 미결정 (화면은 200이 맞는지, 오류 상태 코드를 돌려줄지 결정 필요)
 
 ---
 
@@ -280,6 +293,6 @@
 > 아래는 위 항목의 관련 파일을 읽다가 발견한 내용이다. **요청으로는 확인하지 않았고**, 사용자가 처음 준 목록에도 없다. 확인 대상인지부터 판단해 줘야 한다.
 
 > 지금 남은 AI 추정 항목은 없다. 모두 요청으로 확인해서 A 섹션으로 옮겼다.
-> - C-1 → A 섹션 11번(상품 삭제), 18번(상품 수정)
-> - C-2 → A 섹션 12번(재고 부족 주문)
-> - C-3 → A 섹션 13번(회원 목록 화면), 22번(회원 수정, 충전, 삭제)
+> - C-1: A 섹션 11번(상품 삭제), 18번(상품 수정)으로 옮김
+> - C-2: A 섹션 12번(재고 부족 주문)으로 옮김
+> - C-3: A 섹션 13번(회원 목록 화면), 22번(회원 수정, 충전, 삭제)으로 옮김

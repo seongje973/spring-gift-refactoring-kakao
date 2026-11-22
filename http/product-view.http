@@ -1,0 +1,11 @@
+# 스토리 4. 인수 조건: src/test/resources/features/product-view.feature (4-1~4-3)
+@baseUrl = http://localhost:8080
+
+### 4-1. 상품 목록 (기대: 200, 상품 1~6)
+GET {{baseUrl}}/api/products
+
+### 4-2. 상품 1 상세 (기대: 200, 맥북 프로 16인치, 3360000)
+GET {{baseUrl}}/api/products/1
+
+### 4-3. 없는 상품 (기대: 404) (확인 안 함)
+GET {{baseUrl}}/api/products/99
