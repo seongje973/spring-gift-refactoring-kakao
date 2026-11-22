@@ -23,3 +23,18 @@ Content-Type: application/json
 
 ### 실패 후 상품 개수 다시 보기
 GET http://localhost:8080/api/products
+
+### 7-4. 없는 카테고리 99로 등록 (기대: 404, 빈 본문, 상품 수 그대로 6)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name": "무지개 우산", "price": 12000, "imageUrl": "https://example.com/a.png", "categoryId": 99}
+
+### 7-5. 16자 상품명과 없는 카테고리 99를 함께 보냄 (기대: 400 "최대 15자", 상품 수 그대로 6)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name": "무지개 우산 대형 세트 ABC", "price": 12000, "imageUrl": "https://example.com/a.png", "categoryId": 99}
+
+### 7-4, 7-5 뒤 상품 수 확인 (기대: totalElements 6)
+GET http://localhost:8080/api/products

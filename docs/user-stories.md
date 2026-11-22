@@ -80,11 +80,12 @@
 ## 7. 관리자는 상품을 등록한다 (왜: 확인 필요)
 - API: `POST /api/products`
 - 확인한 응답: 201 (로그인 토큰 없이도 성공)
+  - 없는 카테고리(99)로 등록은 404, 빈 본문, 상품 수 그대로. 16자 상품명과 없는 카테고리를 함께 보내면 400 "최대 15자"(상품명 검사가 먼저), 상품 수 그대로 (AI가 실행, 사용자가 결과 확인)
 - 비고: ⚠ 실제로는 로그인 토큰 없이 누구나 할 수 있다(open-questions 1번). "카카오"가 들어간 상품명은 거부한다
 
 ### 인수 조건
 
-인수 조건: `src/test/resources/features/product.feature` (7-1~7-3)
+인수 조건: `src/test/resources/features/product.feature` (7-1~7-5)
 
 ## 8. 관리자는 상품을 수정한다 (왜: 확인 필요)
 - API: `PUT /api/products/{id}`
