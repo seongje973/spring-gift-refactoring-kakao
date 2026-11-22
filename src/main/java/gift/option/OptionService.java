@@ -41,6 +41,22 @@ public class OptionService {
         return OptionResponse.from(saved);
     }
 
+    public void deleteOption(Long productId, Long optionId) {
+        productRepository.findById(productId)
+            .orElseThrow(() -> new NotFoundException("Product not found. id=" + productId));
+
+        List<Option> options = optionRepository.findByProductId(productId);
+        if (options.size() <= 1) {
+            throw new IllegalArgumentException("옵션이 1개인 상품은 옵션을 삭제할 수 없습니다.");
+        }
+
+        Option option = optionRepository.findById(optionId)
+            .filter(found -> found.getProduct().getId().equals(productId))
+            .orElseThrow(() -> new NotFoundException("Option not found. id=" + optionId));
+
+        optionRepository.delete(option);
+    }
+
     private void validateName(String name) {
         List<String> errors = OptionNameValidator.validate(name);
         if (!errors.isEmpty()) {

@@ -246,7 +246,7 @@
 |---|---|---|---|---|
 | 3-1 | `OptionService`를 만들고 목록 옮기기 | S-1 | 없는 상품은 404 | `option-view.feature`. 완료 (2026-11-22, [`15-option-list-service/task.md`](15-option-list-service/task.md)) |
 | 3-2 | 등록 옮기기 | S-1 | 옵션명 검사, 상품 확인, 중복 확인 순서. 400과 메시지 본문 | `option-create.feature`. 완료 (2026-11-22, [`16-option-create-service/task.md`](16-option-create-service/task.md)) |
-| 3-3 | 삭제 옮기기 | S-1 | 상품 확인, "옵션 1개" 검사, 옵션 확인 순서 | `option-delete.feature` |
+| 3-3 | 삭제 옮기기 | S-1 | 상품 확인, "옵션 1개" 검사, 옵션 확인 순서 | `option-delete.feature`. 완료 (2026-11-22, [`17-option-delete-service/task.md`](17-option-delete-service/task.md)) |
 
 ### 4. 회원
 
