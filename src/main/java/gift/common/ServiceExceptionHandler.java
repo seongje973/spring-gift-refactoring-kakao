@@ -1,5 +1,6 @@
 package gift.common;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -18,6 +19,6 @@ public class ServiceExceptionHandler {
 
     @ExceptionHandler(ForbiddenException.class)
     public ResponseEntity<Void> handleForbidden(ForbiddenException e) {
-        return ResponseEntity.status(403).build();
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
     }
 }
