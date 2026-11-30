@@ -1,0 +1,5 @@
+# 스토리 5. 인수 조건: src/test/resources/features/category-view.feature (5-1)
+@baseUrl = http://localhost:8080
+
+### 5-1. 카테고리 목록 (기대: 200, 전자기기, 패션, 식품)
+GET {{baseUrl}}/api/categories

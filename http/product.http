@@ -1,0 +1,40 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+### 상품 등록
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name": "무지개 우산", "price": 12000, "imageUrl": "https://example.com/a.png", "categoryId": 7}
+
+### 방금 만든 상품 조회 (위 응답의 id로 바꾸기)
+GET http://localhost:8080/api/products/7
+
+
+### 실패 전 상품 개수 보기
+GET http://localhost:8080/api/products
+
+### 일부러 실패시키기 (16자 넘는 이름)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name": "열여섯 글자가 넘는 아주 긴 상품 이름", "price": 12000, "imageUrl": "https://example.com/a.png", "categoryId": 1}
+
+### 실패 후 상품 개수 다시 보기
+GET http://localhost:8080/api/products
+
+### 7-4. 없는 카테고리 99로 등록 (기대: 404, 빈 본문, 상품 수 그대로 6)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name": "무지개 우산", "price": 12000, "imageUrl": "https://example.com/a.png", "categoryId": 99}
+
+### 7-5. 16자 상품명과 없는 카테고리 99를 함께 보냄 (기대: 400 "최대 15자", 상품 수 그대로 6)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name": "무지개 우산 대형 세트 ABC", "price": 12000, "imageUrl": "https://example.com/a.png", "categoryId": 99}
+
+### 7-4, 7-5 뒤 상품 수 확인 (기대: totalElements 6)
+GET http://localhost:8080/api/products

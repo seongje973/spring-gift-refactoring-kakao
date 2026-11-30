@@ -1,0 +1,17 @@
+# 스토리 15. 인수 조건: src/test/resources/features/wish.feature (15-1~15-3)
+@baseUrl = http://localhost:8080
+
+### user1 로그인
+# @name login
+POST {{baseUrl}}/api/members/login
+Content-Type: application/json
+
+{"email": "user1@example.com", "password": "password1"}
+
+### 15-1, 15-3. user2의 위시 3 삭제 (기대: 403, 빈 본문)
+DELETE {{baseUrl}}/api/wishes/3
+Authorization: Bearer {{login.response.body.token}}
+
+### 15-2. 없는 위시 99 삭제 (기대: 404, 빈 본문)
+DELETE {{baseUrl}}/api/wishes/99
+Authorization: Bearer {{login.response.body.token}}

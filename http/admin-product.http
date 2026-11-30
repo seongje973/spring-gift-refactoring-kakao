@@ -1,0 +1,37 @@
+# 스토리 18~21. 인수 조건: admin-product-list.feature (18-1), admin-product-create.feature (19-1~19-2),
+#   admin-product-update.feature (20-1), admin-product-delete.feature (21-1)
+@baseUrl = http://localhost:8080
+
+### 18-1. 상품 목록 화면 (기대: 200, 상품명이 나옴)
+GET {{baseUrl}}/admin/products
+
+### 19-1. 관리자 화면에서 카카오 상품명으로 등록 (기대: 302, /admin/products)
+POST {{baseUrl}}/admin/products
+Content-Type: application/x-www-form-urlencoded
+
+name=카카오 프렌즈 인형&price=25000&imageUrl=https://example.com/kakao.png&categoryId=2
+
+### 19-2. 같은 상품명을 API로 등록 (기대: 400, 담당 MD와 협의한 경우에만)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{"name": "카카오 프렌즈 인형", "price": 25000, "imageUrl": "https://example.com/kakao.png", "categoryId": 2}
+
+### 20-1. 19-1에서 등록한 상품 수정 (번호는 상품 목록에서 '카카오 프렌즈 인형'의 id로 바꾼다) (기대: 302)
+POST {{baseUrl}}/admin/products/7/edit
+Content-Type: application/x-www-form-urlencoded
+
+name=카카오 프렌즈 쿠션&price=30000&imageUrl=https://example.com/kakao.png&categoryId=2
+
+### 21-1. (준비) 삭제할 상품 등록 (기대: 201)
+# @name created
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{"name": "무지개 우산", "price": 12000, "imageUrl": "https://example.com/a.png", "categoryId": 1}
+
+### 21-1. 관리자 화면에서 삭제 (기대: 302)
+POST {{baseUrl}}/admin/products/{{created.response.body.id}}/delete
+
+### 21-1. 다시 조회 (기대: 404)
+GET {{baseUrl}}/api/products/{{created.response.body.id}}

@@ -1,0 +1,33 @@
+# 스토리 8. 인수 조건: src/test/resources/features/product-update.feature (8-1~8-2)
+# 8-1은 상품 1을 바꾼다. 다시 보려면 앱을 다시 켠다.
+@baseUrl = http://localhost:8080
+
+### 8-1. 상품 1 수정 (기대: 200)
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{"name": "맥북 에어 13인치", "price": 1590000, "imageUrl": "https://example.com/a.png", "categoryId": 1}
+
+### 8-1. 다시 조회 (기대: 맥북 에어 13인치, 1590000)
+GET {{baseUrl}}/api/products/1
+
+### 8-2. 없는 상품 수정 (기대: 404) (확인 안 함)
+PUT {{baseUrl}}/api/products/99
+Content-Type: application/json
+
+{"name": "맥북 에어 13인치", "price": 1590000, "imageUrl": "https://example.com/a.png", "categoryId": 1}
+
+### 8-3. 상품 1을 없는 카테고리 99로 수정 (기대: 404, 빈 본문)
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{"name": "맥북 에어 13인치", "price": 1590000, "imageUrl": "https://example.com/a.png", "categoryId": 99}
+
+### 8-3. 상품 1 그대로인지 확인 (기대: 200, 맥북 프로 16인치, 3360000)
+GET {{baseUrl}}/api/products/1
+
+### 8-4. 16자 상품명으로 없는 상품 99 수정 (기대: 400 "최대 15자")
+PUT {{baseUrl}}/api/products/99
+Content-Type: application/json
+
+{"name": "무지개 우산 대형 세트 ABC", "price": 12000, "imageUrl": "https://example.com/a.png", "categoryId": 1}

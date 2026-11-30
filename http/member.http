@@ -1,0 +1,35 @@
+# 스토리 1. 비회원은 이메일과 비밀번호로 회원 가입을 한다
+# 인수 조건: src/test/resources/features/member.feature (1-1~1-2)
+# 앱을 새로 켠 초기 데이터 상태에서 위에서부터 차례로 보낸다.
+
+@baseUrl = http://localhost:8080
+
+### 1-1. 새 이메일로 회원 가입 (기대: 201, 본문에 token)
+POST {{baseUrl}}/api/members/register
+Content-Type: application/json
+
+{"email": "new@example.com", "password": "newpass1"}
+
+### 1-1. 가입한 이메일과 비밀번호로 로그인 (기대: 200) (확인 안 함)
+POST {{baseUrl}}/api/members/login
+Content-Type: application/json
+
+{"email": "new@example.com", "password": "newpass1"}
+
+### 1-2. 이미 가입한 이메일로 회원 가입 (기대: 400, 본문 "Email is already registered.") (본문은 확인 안 함)
+POST {{baseUrl}}/api/members/register
+Content-Type: application/json
+
+{"email": "user1@example.com", "password": "other1234"}
+
+### 1-2. 기존 비밀번호로 로그인 (기대: 200) (확인 안 함)
+POST {{baseUrl}}/api/members/login
+Content-Type: application/json
+
+{"email": "user1@example.com", "password": "password1"}
+
+### 1-2. 거부된 가입에 쓴 비밀번호로 로그인 (기대: 400) (확인 안 함)
+POST {{baseUrl}}/api/members/login
+Content-Type: application/json
+
+{"email": "user1@example.com", "password": "other1234"}

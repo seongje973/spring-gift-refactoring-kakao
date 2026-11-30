@@ -1,0 +1,46 @@
+# 스토리 22~26. 인수 조건: admin-member-list.feature (22-1), admin-member-create.feature (23-1~23-2),
+#   admin-member-update.feature (24-1~24-2), admin-member-point.feature (25-1~25-3), admin-member-delete.feature (26-1)
+# 회원 2는 user1, 회원 1은 admin이다. 상태를 바꾸므로 시나리오마다 앱을 다시 켜고 보내는 것이 정확하다.
+@baseUrl = http://localhost:8080
+
+### 22-1. 회원 목록 화면 (기대: 200, 이메일과 포인트)
+GET {{baseUrl}}/admin/members
+
+### 23-1. 회원 등록 (기대: 302)
+POST {{baseUrl}}/admin/members
+Content-Type: application/x-www-form-urlencoded
+
+email=member4@example.com&password=pass4444
+
+### 23-2. 이미 가입한 이메일로 등록 (기대: 200, Email is already registered.) (확인 안 함)
+POST {{baseUrl}}/admin/members
+Content-Type: application/x-www-form-urlencoded
+
+email=user1@example.com&password=other1234
+
+### 24-1. 회원 2 수정 (기대: 302)
+POST {{baseUrl}}/admin/members/2/edit
+Content-Type: application/x-www-form-urlencoded
+
+email=user1-new@example.com&password=newpass1
+
+### 25-1. 회원 2 포인트 10000 충전 (기대: 302) — 24-1 뒤에도 회원 2는 그대로 있다
+POST {{baseUrl}}/admin/members/2/charge-point
+Content-Type: application/x-www-form-urlencoded
+
+amount=10000
+
+### 25-2. 0 충전 (기대: 500)
+POST {{baseUrl}}/admin/members/2/charge-point
+Content-Type: application/x-www-form-urlencoded
+
+amount=0
+
+### 26-1. 회원 1 삭제 (기대: 302)
+POST {{baseUrl}}/admin/members/1/delete
+
+### 24-2. 삭제한 회원 1 수정 (기대: 500)
+POST {{baseUrl}}/admin/members/1/edit
+Content-Type: application/x-www-form-urlencoded
+
+email=admin-new@example.com&password=admin5678

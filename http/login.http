@@ -1,0 +1,28 @@
+# 스토리 2. 비회원은 이메일과 비밀번호로 로그인한다
+# 인수 조건: src/test/resources/features/login.feature (2-1~2-3)
+# 상태를 바꾸는 요청이 없다. 초기 데이터 상태에서 user1의 위시가 1, 2인지만 맞으면 된다.
+
+@baseUrl = http://localhost:8080
+
+### 2-1. 맞는 이메일과 비밀번호로 로그인 (기대: 200, 본문에 token)
+# @name login
+POST {{baseUrl}}/api/members/login
+Content-Type: application/json
+
+{"email": "user1@example.com", "password": "password1"}
+
+### 2-1. 받은 로그인 토큰으로 위시 조회 (기대: 200, 위시 번호 1, 2) (확인 안 함)
+GET {{baseUrl}}/api/wishes
+Authorization: Bearer {{login.response.body.token}}
+
+### 2-2. 틀린 비밀번호로 로그인 (기대: 400, 본문 "Invalid email or password.") (확인 안 함)
+POST {{baseUrl}}/api/members/login
+Content-Type: application/json
+
+{"email": "user1@example.com", "password": "wrong1234"}
+
+### 2-3. 가입하지 않은 이메일로 로그인 (기대: 400, 본문 "Invalid email or password.") (확인 안 함)
+POST {{baseUrl}}/api/members/login
+Content-Type: application/json
+
+{"email": "nobody@example.com", "password": "password1"}
